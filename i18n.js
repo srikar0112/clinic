@@ -66,9 +66,7 @@ const TRANSLATIONS = {
     doc_stat3_val: "4.9★",
     doc_stat3_label: "Google rating",
     doc_book_btn: "Book Consultation",
-    doc_est: "Est. 2024",
-    doc_years: "2+ Years",
-    doc_years_sub: "Of clinical excellence",
+    doc_est: "Est. 2025",
 
     // ── Why Choose Us / Stories
     why_label: "Why patients choose us",
@@ -271,9 +269,7 @@ const TRANSLATIONS = {
     doc_stat3_val: "4.9★",
     doc_stat3_label: "గూగుల్ రేటింగ్",
     doc_book_btn: "సంప్రదింపు బుక్ చేయండి",
-    doc_est: "స్థాపన 2024",
-    doc_years: "2+ సంవత్సరాలు",
-    doc_years_sub: "వైద్య నైపుణ్యం",
+    doc_est: "స్థాపన 2025",
 
     // ── Why Choose Us
     why_label: "రోగులు మమ్మల్ని ఎందుకు ఎంచుకుంటారు",
@@ -476,9 +472,7 @@ const TRANSLATIONS = {
     doc_stat3_val: "4.9★",
     doc_stat3_label: "गूगल रेटिंग",
     doc_book_btn: "परामर्श बुक करें",
-    doc_est: "स्था. 2024",
-    doc_years: "2+ वर्ष",
-    doc_years_sub: "चिकित्सा उत्कृष्टता",
+    doc_est: "स्था. 2025",
 
     // ── Why Choose Us
     why_label: "मरीज़ हमें क्यों चुनते हैं",
