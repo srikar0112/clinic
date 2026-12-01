@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="view-transition" content="same-origin" />
+  <title>Our Doctors — Sandhya's Women &amp; Speciality Clinics</title>
+  <meta name="description"
+    content="Browse experienced women's health specialists at Sandhya's Clinics in Kakinada. Filter by specialty and availability." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #003d6b;
+      --pink: #e63d7a;
+      --marble-base: #f7f2ec;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: #f7f2ec;
+    }
+
+    body {
+      font-family: 'Manrope', sans-serif;
+    }
+
+    /* View Transitions */
+    @view-transition {
+      navigation: auto;
+    }
+
+    ::view-transition {
+      background: #f7f2ec;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+
+    ::view-transition-old(main-content) {
+      animation: .22s ease-out both fade-out;
+    }
+
+    ::view-transition-new(main-content) {
+      animation: .28s ease-in .04s both fade-in;
+    }
+
+    @keyframes fade-out {
+      from {
+        opacity: 1;
+        transform: translateY(0)
+      }
+
+      to {
+        opacity: 0;
+        transform: translateY(10px)
+      }
+    }
+
+    @keyframes fade-in {
+      from {
+        opacity: 0;
+        transform: translateY(10px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    /* Marble bg */
+    .marble-bg {
+      background-color: #f7f2ec;
+      background-image:
+        radial-gradient(circle at 18% 22%, rgba(202, 165, 143, .18) 0, rgba(202, 165, 143, .12) 8%, transparent 24%),
+        radial-gradient(circle at 78% 18%, rgba(202, 165, 143, .12) 0, rgba(202, 165, 143, .08) 10%, transparent 26%),
+        radial-gradient(circle at 82% 80%, rgba(202, 165, 143, .18) 0, rgba(202, 165, 143, .1) 7%, transparent 22%),
+        radial-gradient(circle at 10% 76%, rgba(202, 165, 143, .14) 0, rgba(202, 165, 143, .08) 8%, transparent 24%),
+        linear-gradient(180deg, #faf7f2 0%, #f4eee8 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .marble-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, .5) .6px, transparent .6px);
+      background-size: 10px 10px;
+      opacity: .14;
+      pointer-events: none;
+    }
+
+    /* Animations handled by AOS library */
+
+    /* Doctor card */
+    .doctor-card {
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 16px rgba(0, 61, 107, .07);
+      overflow: hidden;
+      transition: transform .28s ease, box-shadow .28s ease;
+    }
+
+    .doctor-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(0, 61, 107, .12);
+    }
+
+    /* Mobile menu */
+    #mobile-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 61, 107, .97);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      transform: translateX(100%);
+      transition: transform .35s cubic-bezier(.77, 0, .175, 1);
+    }
+
+    #mobile-menu.open {
+      transform: translateX(0);
+    }
+
+    #mobile-menu a {
+      color: #fff;
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    #mobile-menu a:hover {
+      color: #fec5db;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="min-h-screen marble-bg text-slate-900">
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu">
+      <button id="mobile-menu-close"
+        style="position:absolute;top:1.5rem;right:1.5rem;background:rgba(255,255,255,.12);border:none;border-radius:50%;width:44px;height:44px;color:#fff;font-size:1.5rem;cursor:pointer;">&times;</button>
+      <a href="index.html">Home</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#stories">Stories</a>
+      <a href="index.html#book">Book Visit</a>
+    </div>
+
+    <!-- ══ NAVBAR ══ -->
+    <div style="view-transition-name:main-nav;">
+      <header class="sticky top-0 z-10 backdrop-blur-md bg-white/60 border-b border-white/50 shadow-sm">
+        <div class="mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-4 sm:px-8 lg:px-10">
+          <a href="index.html" class="flex items-center gap-3">
+            <div
+              class="flex h-11 w-11 items-center justify-center rounded-full border border-[#003d6b]/15 bg-white shadow-[0_8px_20px_rgba(0,61,107,.1)] overflow-hidden">
+              <img src="assets/logo.png" alt="Sandhya's" class="w-8 h-8 object-contain"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+              <iconify-icon icon="lucide:heart-pulse" class="text-2xl text-[#e63d7a]"
+                style="display:none"></iconify-icon>
+            </div>
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-[.28em] text-[#e63d7a]">Women's Healthcare</p>
+              <p class="text-sm font-extrabold tracking-tight text-[#003d6b] sm:text-base">SANDHYA'S Clinics</p>
+            </div>
+          </a>
+          <nav class="hidden items-center gap-8 lg:flex">
+            <a href="index.html#services"
+              class="text-sm font-semibold text-[#003d6b] hover:text-[#e63d7a] transition">Services</a>
+            <a href="index.html#care" class="text-sm font-semibold text-[#003d6b] hover:text-[#e63d7a] transition">Care
+              Model</a>
+            <a href="index.html#stories"
+              class="text-sm font-semibold text-[#003d6b] hover:text-[#e63d7a] transition">Stories</a>
+            <a href="index.html#book"
+              class="rounded-full bg-[#003d6b] px-5 py-3 text-sm font-bold text-white shadow-[0_12px_30px_rgba(0,61,107,.18)] hover:bg-[#012f52] transition">Book
+              Visit</a>
+          </nav>
+          <div class="flex items-center gap-3 lg:hidden">
+            <a href="index.html#book"
+              class="rounded-full border border-[#003d6b]/15 bg-white px-4 py-2 text-sm font-bold text-[#003d6b] shadow-sm">Book</a>
+            <button id="menu-btn"
+              class="flex h-10 w-10 items-center justify-center rounded-full border border-[#003d6b]/10 bg-white/80">
+              <iconify-icon icon="lucide:menu" class="text-xl text-[#003d6b]"></iconify-icon>
+            </button>
+          </div>
+        </div>
+      </header>
+    </div>
+
+    <main class="relative z-0" style="view-transition-name:main-content;">
+
+      <!-- ══ PAGE HEADER ══ -->
+      <section class="mx-auto w-full max-w-7xl px-5 pb-4 pt-8 sm:px-8 lg:px-10 lg:pt-10">
+        <div
+          class="rounded-[28px] border border-white/80 bg-white/80 p-6 shadow-[0_20px_60px_rgba(0,61,107,.08)] sm:p-8 lg:p-10"
+          data-aos="fade-up">
+          <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+            <div class="max-w-3xl">
+              <a href="index.html"
+                class="inline-flex items-center gap-2 rounded-full border border-[#003d6b]/10 bg-[#fffdfb] px-4 py-2 text-xs font-bold uppercase tracking-[.2em] text-[#003d6b] shadow-sm hover:border-[#e63d7a]/30 hover:text-[#e63d7a] transition">
+                <iconify-icon icon="lucide:arrow-left" class="text-base"></iconify-icon>
+                Back to Home
+              </a>
+              <div
+                class="mt-5 inline-flex items-center rounded-full border border-[#e63d7a]/20 bg-white/80 px-4 py-2 text-xs font-semibold uppercase tracking-[.28em] text-[#e63d7a] shadow-sm">
+                Appointment Booking · Step 2 of 3
+              </div>
+              <h1
+                class="mt-4 text-4xl font-extrabold tracking-tight text-[#003d6b] sm:text-5xl lg:text-[3.2rem] lg:leading-[1.05]">
+                Choose the <span class="text-[#e63d7a]">right specialist</span> for your visit.
+              </h1>
+              <p class="mt-4 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
+                Browse experienced doctors across gynecology, fertility, prenatal care, and women's wellness.
+                Credentials, ratings, and availability to help you book with confidence.
+              </p>
+            </div>
+            <div class="grid grid-cols-2 gap-3 sm:min-w-[260px]">
+              <div class="rounded-2xl border border-white/70 bg-[#fffdfb] p-4 shadow-[0_8px_24px_rgba(0,61,107,.06)]">
+                <p class="text-xs font-semibold uppercase tracking-[.2em] text-[#e63d7a]">Available today</p>
+                <p class="mt-2 text-2xl font-extrabold text-[#003d6b]" id="available-count">4</p>
+                <p class="mt-1 text-xs text-slate-600">Doctors with open slots</p>
+              </div>
+              <div class="rounded-2xl border border-white/70 bg-[#fffdfb] p-4 shadow-[0_8px_24px_rgba(0,61,107,.06)]">
+                <p class="text-xs font-semibold uppercase tracking-[.2em] text-[#e63d7a]">Patient rated</p>
+                <p class="mt-2 text-2xl font-extrabold text-[#003d6b]">4.8+</p>
+                <p class="mt-1 text-xs text-slate-600">Average satisfaction</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ FILTERS ══ -->
+      <section class="mx-auto w-full max-w-7xl px-5 py-4 sm:px-8 lg:px-10">
+        <div
+          class="rounded-[28px] border border-white/80 bg-white/80 p-5 shadow-[0_16px_50px_rgba(0,61,107,.07)] sm:p-7"
+          data-aos="fade-up" data-aos-delay="100">
+          <div class="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between mb-5">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[.32em] text-[#e63d7a]">Filter doctors</p>
+              <h2 class="mt-1.5 text-2xl font-extrabold tracking-tight text-[#003d6b]">Refine by specialty &amp;
+                availability</h2>
+            </div>
+            <button id="clear-filters-btn"
+              class="inline-flex items-center gap-2 text-sm font-bold text-[#003d6b] hover:text-[#e63d7a] transition">
+              <iconify-icon icon="lucide:rotate-ccw" class="text-base"></iconify-icon>Reset filters
+            </button>
+          </div>
+          <div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+            <label class="block">
+              <span class="mb-2 block text-xs font-semibold uppercase tracking-[.22em] text-[#003d6b]">Specialty</span>
+              <div
+                class="flex items-center gap-3 rounded-xl border border-[#003d6b]/10 bg-[#fffdfb] px-4 py-3.5 shadow-sm">
+                <iconify-icon icon="lucide:stethoscope" class="text-lg text-[#e63d7a] shrink-0"></iconify-icon>
+                <select id="filter-specialty"
+                  class="w-full bg-transparent text-sm font-semibold text-[#003d6b] outline-none">
+                  <option value="">All Specialties</option>
+                  <option value="Gynecology">Gynecology</option>
+                  <option value="Obstetrics">Obstetrics</option>
+                  <option value="Fertility Care">Fertility Care</option>
+                  <option value="Women's Wellness">Women's Wellness</option>
+                </select>
+              </div>
+            </label>
+            <label class="block">
+              <span
+                class="mb-2 block text-xs font-semibold uppercase tracking-[.22em] text-[#003d6b]">Availability</span>
+              <div
+                class="flex items-center gap-3 rounded-xl border border-[#003d6b]/10 bg-[#fffdfb] px-4 py-3.5 shadow-sm">
+                <iconify-icon icon="lucide:calendar-check-2" class="text-lg text-[#e63d7a] shrink-0"></iconify-icon>
+                <select id="filter-availability"
+                  class="w-full bg-transparent text-sm font-semibold text-[#003d6b] outline-none">
+                  <option value="">Any Time</option>
+                  <option value="Today">Today</option>
+                  <option value="Tomorrow">Tomorrow</option>
+                  <option value="This Week">This Week</option>
+                </select>
+              </div>
+            </label>
+            <label class="block">
+              <span class="mb-2 block text-xs font-semibold uppercase tracking-[.22em] text-[#003d6b]">Consultation
+                Type</span>
+              <div
+                class="flex items-center gap-3 rounded-xl border border-[#003d6b]/10 bg-[#fffdfb] px-4 py-3.5 shadow-sm">
+                <iconify-icon icon="lucide:heart-pulse" class="text-lg text-[#e63d7a] shrink-0"></iconify-icon>
+                <select id="filter-type"
+                  class="w-full bg-transparent text-sm font-semibold text-[#003d6b] outline-none">
+                  <option value="">All Types</option>
+                  <option value="In-Clinic">In-Clinic</option>
+                  <option value="Follow-up">Follow-up</option>
+                </select>
+              </div>
+            </label>
+            <div class="flex items-end">
+              <button id="apply-filters-btn"
+                class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#e63d7a] px-6 py-3.5 text-sm font-extrabold uppercase tracking-[.14em] text-white shadow-[0_12px_30px_rgba(230,61,122,.22)] hover:-translate-y-0.5 hover:bg-[#cf2e69] transition">
+                <iconify-icon icon="lucide:search" class="text-base"></iconify-icon>Apply Filters
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ DOCTORS CATALOG ══ -->
+      <section class="mx-auto w-full max-w-7xl px-5 py-6 sm:px-8 lg:px-10 lg:py-8">
+
+        <!-- Header row -->
+        <div class="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[.32em] text-[#e63d7a]">Doctor Selection</p>
+            <h2 class="mt-1 text-3xl font-extrabold tracking-tight text-[#003d6b] sm:text-4xl">Available specialists
+            </h2>
+          </div>
+          <div
+            class="inline-flex items-center gap-2 self-start rounded-full border border-[#003d6b]/10 bg-white/80 px-4 py-2 text-sm font-semibold text-[#003d6b] shadow-sm">
+            <iconify-icon icon="lucide:users" class="text-base text-[#e63d7a]"></iconify-icon>
+            <span id="match-count">4</span> doctors matched
+          </div>
+        </div>
+
+        <!-- Cards grid — Apollo-style: photo left, info right, two full-width buttons at bottom -->
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-2" id="doctors-grid">
+
+          <!-- ─── CARD 1 ─── -->
+          <article class="doctor-card" data-aos="fade-up" data-specialty="Gynecology" data-availability="Today"
+            data-type="In-Clinic">
+            <!-- Info row -->
+            <div class="flex gap-4 p-4">
+              <!-- Photo thumbnail -->
+              <div class="shrink-0 relative">
+                <div
+                  class="h-[100px] w-[88px] rounded-2xl overflow-hidden border border-slate-100 bg-gradient-to-b from-[#eef4fb] to-[#dce9f5]">
+                  <img src="assets/dr_sandhya_portrait.png" alt="Dr. Sandhya Peethani" class="w-full h-full object-cover object-top" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                  <div class="w-full h-full hidden items-end justify-center"><iconify-icon icon="lucide:user-round" class="text-[5.5rem] text-[#003d6b]/20 mb-[-8px]"></iconify-icon></div>
+                </div>
+              </div>
+              <!-- Text info -->
+              <div class="flex-1 min-w-0 py-0.5">
+                <div class="flex items-start justify-between gap-1">
+                  <h3 class="text-[15px] font-extrabold leading-snug text-slate-800">Dr. Sandhya Peethani</h3>
+                  <button class="shrink-0 ml-1 p-1 rounded-full text-slate-400 hover:text-[#e63d7a] transition"
+                    title="Share profile">
+                    <iconify-icon icon="lucide:share-2" class="text-[15px]"></iconify-icon>
+                  </button>
+                </div>
+                <p class="mt-0.5 text-[13px] font-semibold text-slate-500">Obstetrics &amp; Gynecology</p>
+                <p class="mt-2 text-[12px] text-slate-500 leading-5">15+ Years&nbsp; MBBS, MD, DGO</p>
+                <div class="mt-2 flex items-center gap-1.5">
+                  <iconify-icon icon="lucide:map-pin" class="text-[#e63d7a] text-[13px] shrink-0"></iconify-icon>
+                  <span class="text-[12px] text-slate-500">Sandhya's Clinic, Kakinada</span>
+                </div>
+              </div>
+            </div>
+            <!-- Action buttons — pinned to card bottom -->
+            <div class="mt-auto grid grid-cols-2 border-t border-slate-100">
+              <a href="index.html#book"
+                class="flex items-center justify-center gap-1.5 bg-[#e63d7a] px-3 py-3.5 text-[11px] font-extrabold uppercase tracking-[.1em] text-white hover:bg-[#cf2e69] transition rounded-bl-2xl">
+                <iconify-icon icon="lucide:calendar-plus" class="text-sm"></iconify-icon>
+                Book Appointment
+              </a>
+              <a href="tel:+917382746688"
+                class="flex items-center justify-center gap-1.5 bg-white px-3 py-3.5 text-[11px] font-bold text-[#003d6b] border-l border-slate-100 hover:bg-slate-50 hover:text-[#e63d7a] transition rounded-br-2xl">
+                <iconify-icon icon="lucide:phone" class="text-sm"></iconify-icon>
+                Call Now
+              </a>
+            </div>
+          </article>
+
+          <!-- ─── CARD 2 ─── -->
+          <article class="doctor-card" data-aos="fade-up" data-aos-delay="100" data-specialty="Obstetrics"
+            data-availability="Tomorrow" data-type="In-Clinic">
+            <div class="flex gap-4 p-4">
+              <div class="shrink-0">
+                <div
+                  class="h-[100px] w-[88px] rounded-2xl overflow-hidden border border-slate-100 bg-gradient-to-b from-[#eef6ff] to-[#d4e8f8]">
+                  <img src="assets/doctor.png" alt="Dr. Priya Nair" class="w-full h-full object-cover object-top" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                  <div class="w-full h-full hidden items-end justify-center"><iconify-icon icon="lucide:user-round" class="text-[5.5rem] text-[#003d6b]/20 mb-[-8px]"></iconify-icon></div>
+                </div>
+              </div>
+              <div class="flex-1 min-w-0 py-0.5">
+                <div class="flex items-start justify-between gap-1">
+                  <h3 class="text-[15px] font-extrabold leading-snug text-slate-800">Dr. Priya Nair</h3>
+                  <button class="shrink-0 ml-1 p-1 rounded-full text-slate-400 hover:text-[#e63d7a] transition"
+                    title="Share">
+                    <iconify-icon icon="lucide:share-2" class="text-[15px]"></iconify-icon>
+                  </button>
+                </div>
+                <p class="mt-0.5 text-[13px] font-semibold text-slate-500">Obstetrics &amp; High-Risk Pregnancy</p>
+                <p class="mt-2 text-[12px] text-slate-500 leading-5">12+ Years&nbsp; MBBS, MS (OBG)</p>
+                <div class="mt-2 flex items-center gap-1.5">
+                  <iconify-icon icon="lucide:map-pin" class="text-[#e63d7a] text-[13px] shrink-0"></iconify-icon>
+                  <span class="text-[12px] text-slate-500">Sandhya's Clinic, Kakinada</span>
+                </div>
+              </div>
+            </div>
+            <div class="mt-auto grid grid-cols-2 border-t border-slate-100">
+              <a href="index.html#book"
+                class="flex items-center justify-center gap-1.5 bg-[#e63d7a] px-3 py-3.5 text-[11px] font-extrabold uppercase tracking-[.1em] text-white hover:bg-[#cf2e69] transition rounded-bl-2xl">
+                <iconify-icon icon="lucide:calendar-plus" class="text-sm"></iconify-icon>Book Appointment
+              </a>
+              <a href="tel:+917382746688"
+                class="flex items-center justify-center gap-1.5 bg-white px-3 py-3.5 text-[11px] font-bold text-[#003d6b] border-l border-slate-100 hover:bg-slate-50 hover:text-[#e63d7a] transition rounded-br-2xl">
+                <iconify-icon icon="lucide:phone" class="text-sm"></iconify-icon>Call Now
+              </a>
+            </div>
+          </article>
+
+          <!-- ─── CARD 3 ─── -->
+          <article class="doctor-card" data-aos="fade-up" data-aos-delay="200" data-specialty="Fertility Care"
+            data-availability="Today" data-type="In-Clinic">
+            <div class="flex gap-4 p-4">
+              <div class="shrink-0">
+                <div
+                  class="h-[100px] w-[88px] rounded-2xl overflow-hidden border border-slate-100 bg-gradient-to-b from-[#f0fff8] to-[#c8eed8]">
+                  <img src="assets/doctor.png" alt="Dr. Lakshmi Rao" class="w-full h-full object-cover object-center" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                  <div class="w-full h-full hidden items-end justify-center"><iconify-icon icon="lucide:user-round" class="text-[5.5rem] text-[#003d6b]/20 mb-[-8px]"></iconify-icon></div>
+                </div>
+              </div>
+              <div class="flex-1 min-w-0 py-0.5">
+                <div class="flex items-start justify-between gap-1">
+                  <h3 class="text-[15px] font-extrabold leading-snug text-slate-800">Dr. Lakshmi Rao</h3>
+                  <button class="shrink-0 ml-1 p-1 rounded-full text-slate-400 hover:text-[#e63d7a] transition"
+                    title="Share">
+                    <iconify-icon icon="lucide:share-2" class="text-[15px]"></iconify-icon>
+                  </button>
+                </div>
+                <p class="mt-0.5 text-[13px] font-semibold text-slate-500">Fertility Care &amp; Reproductive Health</p>
+                <p class="mt-2 text-[12px] text-slate-500 leading-5">10+ Years&nbsp; MBBS, DGO, FRM</p>
+                <div class="mt-2 flex items-center gap-1.5">
+                  <iconify-icon icon="lucide:map-pin" class="text-[#e63d7a] text-[13px] shrink-0"></iconify-icon>
+                  <span class="text-[12px] text-slate-500">Sandhya's Clinic, Kakinada</span>
+                </div>
+              </div>
+            </div>
+            <div class="mt-auto grid grid-cols-2 border-t border-slate-100">
+              <a href="index.html#book"
+                class="flex items-center justify-center gap-1.5 bg-[#e63d7a] px-3 py-3.5 text-[11px] font-extrabold uppercase tracking-[.1em] text-white hover:bg-[#cf2e69] transition rounded-bl-2xl">
+                <iconify-icon icon="lucide:calendar-plus" class="text-sm"></iconify-icon>Book Appointment
+              </a>
+              <a href="tel:+917382746688"
+                class="flex items-center justify-center gap-1.5 bg-white px-3 py-3.5 text-[11px] font-bold text-[#003d6b] border-l border-slate-100 hover:bg-slate-50 hover:text-[#e63d7a] transition rounded-br-2xl">
+                <iconify-icon icon="lucide:phone" class="text-sm"></iconify-icon>Call Now
+              </a>
+            </div>
+          </article>
+
+          <!-- ─── CARD 4 — Dr. Ginjala Srinu Babu (real) ─── -->
+          <article class="doctor-card" data-aos="fade-up" data-aos-delay="100" data-specialty="Gynecology"
+            data-availability="Today" data-type="In-Clinic">
+            <div class="flex gap-4 p-4">
+              <div class="shrink-0">
+                <div
+                  class="h-[100px] w-[88px] rounded-2xl overflow-hidden border border-slate-100 bg-gradient-to-b from-[#eef4fb] to-[#dce9f5]">
+                  <img src="assets/doctor.png" alt="Dr. Ginjala Srinu Babu" class="w-full h-full object-cover object-top" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                  <div class="w-full h-full hidden items-end justify-center"><iconify-icon icon="lucide:user-round" class="text-[5.5rem] text-[#003d6b]/20 mb-[-8px]"></iconify-icon></div>
+                </div>
+              </div>
+              <div class="flex-1 min-w-0 py-0.5">
+                <div class="flex items-start justify-between gap-1">
+                  <h3 class="text-[15px] font-extrabold leading-snug text-slate-800">Dr. Ginjala Srinu Babu</h3>
+                  <button class="shrink-0 ml-1 p-1 rounded-full text-slate-400 hover:text-[#e63d7a] transition"
+                    title="Share">
+                    <iconify-icon icon="lucide:share-2" class="text-[15px]"></iconify-icon>
+                  </button>
+                </div>
+                <p class="mt-0.5 text-[13px] font-semibold text-slate-500">Consultant Anaesthesia &amp; Critical Care</p>
+                <p class="mt-2 text-[12px] text-slate-500 leading-5">MBBS (Rangaraya Medical College), DA (GSL Medical College)</p>
+                <div class="mt-2 flex items-center gap-1.5">
+                  <iconify-icon icon="lucide:map-pin" class="text-[#e63d7a] text-[13px] shrink-0"></iconify-icon>
+                  <span class="text-[12px] text-slate-500">Sandhya's Clinic, Kakinada</span>
+                </div>
+              </div>
+            </div>
+            <div class="mt-auto grid grid-cols-2 border-t border-slate-100">
+              <a href="index.html#book"
+                class="flex items-center justify-center gap-1.5 bg-[#e63d7a] px-3 py-3.5 text-[11px] font-extrabold uppercase tracking-[.1em] text-white hover:bg-[#cf2e69] transition rounded-bl-2xl">
+                <iconify-icon icon="lucide:calendar-plus" class="text-sm"></iconify-icon>Book Appointment
+              </a>
+              <a href="tel:+917382746688"
+                class="flex items-center justify-center gap-1.5 bg-white px-3 py-3.5 text-[11px] font-bold text-[#003d6b] border-l border-slate-100 hover:bg-slate-50 hover:text-[#e63d7a] transition rounded-br-2xl">
+                <iconify-icon icon="lucide:phone" class="text-sm"></iconify-icon>Call Now
+              </a>
+            </div>
+          </article>
+
+        </div><!-- /grid -->
+
+        <!-- No results -->
+        <div id="no-results"
+          class="hidden mt-8 rounded-[24px] border border-[#003d6b]/10 bg-white/80 p-10 text-center shadow-sm">
+          <iconify-icon icon="lucide:search-x" class="text-5xl text-[#e63d7a] mb-3"
+            style="display:block;margin:0 auto 12px;"></iconify-icon>
+          <h3 class="text-xl font-extrabold text-[#003d6b]">No doctors found</h3>
+          <p class="mt-2 text-sm text-slate-600">Try adjusting your filters or
+            <button id="no-results-reset" class="text-[#e63d7a] font-bold underline">reset all filters</button>.
+          </p>
+        </div>
+      </section>
+
+      <!-- ══ BOOKING PROMPT ══ -->
+      <section class="mx-auto w-full max-w-7xl px-5 pb-16 pt-4 sm:px-8 lg:px-10 lg:pb-20">
+        <div
+          class="overflow-hidden rounded-[32px] border border-[#e63d7a]/10 bg-gradient-to-r from-[#fff7fb] via-white to-[#f7f2ec] shadow-[0_24px_70px_rgba(0,61,107,.07)]">
+          <div class="flex flex-col gap-6 p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10 lg:p-12">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[.32em] text-[#e63d7a]">Ready to book?</p>
+              <h3 class="mt-2 text-2xl font-extrabold tracking-tight text-[#003d6b] sm:text-3xl">Not sure which doctor
+                to choose?</h3>
+              <p class="mt-2 text-sm leading-7 text-slate-600">Our reception team can guide you to the right specialist
+                — just call us.</p>
+            </div>
+            <div class="flex flex-col gap-3 sm:items-end shrink-0">
+              <a href="index.html#book"
+                class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#e63d7a] px-7 py-4 text-sm font-extrabold uppercase tracking-[.14em] text-white shadow-[0_12px_30px_rgba(230,61,122,.22)] hover:-translate-y-0.5 hover:bg-[#cf2e69] transition">
+                <iconify-icon icon="lucide:calendar-plus" class="text-base"></iconify-icon>Schedule Appointment
+              </a>
+              <a href="tel:+917382746688"
+                class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[#003d6b]/15 bg-white px-7 py-4 text-sm font-bold text-[#003d6b] hover:border-[#e63d7a]/40 hover:text-[#e63d7a] transition">
+                <iconify-icon icon="lucide:phone" class="text-sm"></iconify-icon>Call the Clinic
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/917382746688" target="_blank" rel="noopener"
+      class="fixed bottom-6 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-green-500 text-white shadow-[0_8px_30px_rgba(34,197,94,.4)] hover:scale-110 hover:bg-green-600 transition"
+      title="Chat on WhatsApp">
+      <iconify-icon icon="lucide:message-circle" class="text-2xl"></iconify-icon>
+    </a>
+
+  </div>
+
+  <script>
+    // Mobile menu
+    document.getElementById('menu-btn')?.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('open'));
+    document.getElementById('mobile-menu-close')?.addEventListener('click', () => document.getElementById('mobile-menu').classList.remove('open'));
+    document.querySelectorAll('#mobile-menu a').forEach(a => a.addEventListener('click', () => document.getElementById('mobile-menu').classList.remove('open')));
+
+    // Scroll reveal (now handled by AOS library)
+
+    // Filter logic
+    const allCards = Array.from(document.querySelectorAll('#doctors-grid article'));
+    const matchCount = document.getElementById('match-count');
+    const availCount = document.getElementById('available-count');
+    const noResults = document.getElementById('no-results');
+
+    function applyFilters() {
+      const sp = document.getElementById('filter-specialty').value;
+      const av = document.getElementById('filter-availability').value;
+      const ty = document.getElementById('filter-type').value;
+      let n = 0;
+      allCards.forEach(c => {
+        const show = (!sp || c.dataset.specialty === sp) &&
+          (!av || c.dataset.availability === av) &&
+          (!ty || c.dataset.type === ty);
+        c.style.display = show ? '' : 'none';
+        if (show) n++;
+      });
+      matchCount.textContent = n;
+      availCount.textContent = n;
+      noResults.classList.toggle('hidden', n > 0);
+    }
+
+    function resetFilters() {
+      ['filter-specialty', 'filter-availability', 'filter-type'].forEach(id => document.getElementById(id).value = '');
+      applyFilters();
+    }
+
+    document.getElementById('apply-filters-btn')?.addEventListener('click', applyFilters);
+    document.getElementById('clear-filters-btn')?.addEventListener('click', resetFilters);
+    document.getElementById('no-results-reset')?.addEventListener('click', resetFilters);
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="aos-init.js"></script>
+</body>
+
+</html>

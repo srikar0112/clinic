@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sandhya's Women &amp; Speciality Clinics | Expert Women's Healthcare in Kakinada</title>
+  <meta name="description"
+    content="Compassionate, modern care designed for every stage of a woman's health journey. Book an appointment at Sandhya's Women & Speciality Clinics in Kakinada." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+  <!-- Medical Business Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalClinic",
+    "name": "Sandhya's Women & Speciality Clinics",
+    "@id": "",
+    "url": "",
+    "telephone": "+91 7382746688",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Main Gate, Rama Rao Peta, opposite Vivekananda park",
+      "addressLocality": "Kakinada",
+      "addressRegion": "Andhra Pradesh",
+      "postalCode": "533003",
+      "addressCountry": "IN"
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+      "opens": "09:00",
+      "closes": "20:00"
+    },
+    "medicalSpecialty": ["Obstetrician","Gynecologic","Pain Medicine","Urology","General Surgery","General Medicine","Pediatrics","Psychiatry","Child Psychology"]
+  }
+  </script>
+
+  <style>
+    :root {
+      --navy: #003d6b;
+      --pink: #e63d7a;
+      --marble-base: #f7f2ec;
+      --marble-stone: #eadfd4;
+      --marble-vein: #caa58f;
+      --text-soft: #5f6773;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #f7f2ec;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+    }
+    
+    .heading-font, h1, h2, h3, h4, h5, h6, .clinic-name {
+      font-family: 'Playfair Display', serif !important;
+    }
+
+    /* ── Marble Background ── */
+    .marble-bg {
+      background-color: var(--marble-base);
+      background-image:
+        radial-gradient(circle at 18% 22%, rgba(202, 165, 143, 0.18) 0, rgba(202, 165, 143, 0.12) 8%, transparent 24%),
+        radial-gradient(circle at 78% 18%, rgba(202, 165, 143, 0.12) 0, rgba(202, 165, 143, 0.08) 10%, transparent 26%),
+        radial-gradient(circle at 82% 80%, rgba(202, 165, 143, 0.18) 0, rgba(202, 165, 143, 0.1) 7%, transparent 22%),
+        radial-gradient(circle at 10% 76%, rgba(202, 165, 143, 0.14) 0, rgba(202, 165, 143, 0.08) 8%, transparent 24%),
+        linear-gradient(118deg, transparent 0%, transparent 36%, rgba(202, 165, 143, 0.23) 37%, transparent 38%, transparent 100%),
+        linear-gradient(90deg, transparent 0%, transparent 72%, rgba(202, 165, 143, 0.28) 72.4%, transparent 72.8%, transparent 100%),
+        linear-gradient(180deg, #faf7f2 0%, #f4eee8 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .marble-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url('assets/lobby.png');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.06;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+
+    .marble-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.5) 0.6px, transparent 0.6px);
+      background-size: 10px 10px;
+      opacity: 0.16;
+      pointer-events: none;
+    }
+
+    /* ── Animations handled by AOS library ── */
+
+    /* ── Mobile menu overlay ── */
+    #mobile-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 61, 107, 0.97);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    #mobile-menu.open {
+      transform: translateX(0);
+    }
+
+    #mobile-menu a {
+      color: white;
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      transition: color 0.2s;
+    }
+
+    #mobile-menu a:hover {
+      color: #fec5db;
+    }
+
+    /* ── Booking modal ── */
+    #booking-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    #booking-modal.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #booking-modal .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 61, 107, 0.5);
+      backdrop-filter: blur(4px);
+    }
+
+    #booking-modal .modal-box {
+      position: relative;
+      z-index: 1;
+      background: white;
+      border-radius: 24px;
+      padding: 2.5rem;
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 32px 80px rgba(0, 61, 107, 0.18);
+    }
+
+    .modal-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #fde6ef;
+      margin: 0 auto 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #e63d7a;
+    }
+
+    .modal-icon svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    /* ── FAQ accordion ── */
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 200px;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-icon {
+      transition: transform 0.25s ease;
+      display: inline-block;
+    }
+
+    /* ── Scroll-reveal handled by AOS library ── */
+
+/* Front hero */
+.front-hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background-image: linear-gradient(to bottom, rgba(247, 242, 236, 0.85), rgba(247, 242, 236, 0.95)), url('assets/lobby.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+.hero-content {
+  position: relative;
+  z-index: 10;
+  animation: gentleFadeUp 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s both;
+}
+@keyframes gentleFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* Nav logo adjustments */
+.nav-logo { display: flex; align-items: center; margin-right: 1.5rem; }
+.nav-logo .logo-img { width: 48px; height: auto; }
+    /* ── Hero title letter spans ── */
+    .hero-letter {
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+
+    /* ── Shine Text Animation ── */
+    .shine-text {
+      background: linear-gradient(to right,
+          #fad2e1 20%,
+          #ffffff 45%,
+          #ffffff 55%,
+          #fad2e1 80%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shineSweep 4s linear infinite;
+    }
+
+    @keyframes shineSweep {
+      0% {
+        background-position: 200% center;
+      }
+
+      100% {
+        background-position: -200% center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .shine-text {
+        animation: none;
+        background: none;
+        -webkit-text-fill-color: #fad2e1;
+      }
+    }
+
+    /* ── Language Switcher ── */
+    .lang-switcher {
+      position: relative;
+      z-index: 100;
+    }
+
+    .lang-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(0, 61, 107, 0.06);
+      border: 1px solid rgba(0, 61, 107, 0.12);
+      border-radius: 999px;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #003d6b;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .lang-toggle:hover {
+      background: rgba(0, 61, 107, 0.1);
+      border-color: rgba(0, 61, 107, 0.2);
+    }
+
+    .lang-toggle iconify-icon {
+      font-size: 0.9rem;
+      transition: transform 0.2s;
+    }
+
+    .lang-dropdown.open+.lang-toggle iconify-icon,
+    .lang-switcher:has(.lang-dropdown.open) .lang-toggle iconify-icon {
+      transform: rotate(180deg);
+    }
+
+    .lang-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      background: white;
+      border: 1px solid rgba(0, 61, 107, 0.1);
+      border-radius: 1rem;
+      padding: 0.4rem;
+      box-shadow: 0 12px 40px rgba(0, 61, 107, 0.15);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-6px);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      min-width: 130px;
+    }
+
+    .lang-dropdown.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .lang-option {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 0.85rem;
+      border-radius: 0.65rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #44403c;
+      cursor: pointer;
+      transition: all 0.15s;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+    }
+
+    .lang-option:hover {
+      background: #f0f6fb;
+      color: #003d6b;
+    }
+
+    .lang-option.active {
+      background: #003d6b;
+      color: white;
+    }
+
+    .lang-option .lang-flag {
+      font-size: 1rem;
+      line-height: 1;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Progress bar -->
+  <div id="reveal-progress"></div>
+
+  <div class="min-h-screen marble-bg text-slate-900">
+
+    <!-- ══ MOBILE MENU ══ -->
+    <div id="mobile-menu">
+      <button id="mobile-menu-close"
+        style="position:absolute;top:1.5rem;right:1.5rem;background:rgba(255,255,255,0.12);border:none;border-radius:50%;width:44px;height:44px;color:white;font-size:1.5rem;cursor:pointer;">&times;</button>
+      <a href="#services" data-i18n="nav_services">Services</a>
+      <a href="#specialities" data-i18n="nav_specialities">Specialities</a>
+      <a href="#care" data-i18n="nav_care">Care Model</a>
+      <a href="#stories" data-i18n="nav_stories">Stories</a>
+      <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      <a href="https://maps.app.goo.gl/nPAwKWUVKoqMTYmG8" target="_blank" style="display:flex;align-items:center;gap:0.5rem;color:#e63d7a;"><iconify-icon icon="lucide:star" style="fill:currentColor;"></iconify-icon> Google Reviews</a>
+      <a href="#book" style="background:#e63d7a;padding:0.75rem 2rem;border-radius:999px;font-size:1rem;"
+        data-i18n="nav_book_visit">Book Visit</a>
+      <!-- Mobile language selector -->
+      <div style="display:flex;gap:0.5rem;margin-top:0.5rem">
+        <button class="lang-option" data-lang="en"
+          style="color:white;background:rgba(255,255,255,0.1);border-radius:999px;padding:0.5rem 1.2rem;font-size:0.9rem">English</button>
+        <button class="lang-option" data-lang="te"
+          style="color:white;background:rgba(255,255,255,0.1);border-radius:999px;padding:0.5rem 1.2rem;font-size:0.9rem">తెలుగు</button>
+        <button class="lang-option" data-lang="hi"
+          style="color:white;background:rgba(255,255,255,0.1);border-radius:999px;padding:0.5rem 1.2rem;font-size:0.9rem">हिन्दी</button>
+      </div>
+    </div>
+
+    <!-- ══ NAVBAR ══ -->
+    <header class="relative z-30 sticky top-0 backdrop-blur-md bg-white/60 border-b border-white/50 shadow-sm">
+      <div class="mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-4 sm:px-8 lg:px-10">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-3">
+          <img src="assets/logo.jpg" alt="Sandhya's Clinics Logo" class="h-16 w-auto object-contain drop-shadow-md">
+        </a>
+
+        <!-- Desktop nav -->
+        <nav class="hidden items-center gap-8 lg:flex">
+          <a href="#services" class="text-sm font-semibold text-[#003d6b] transition hover:text-[#e63d7a]"
+            data-i18n="nav_services">Services</a>
+          <a href="#specialities" class="text-sm font-semibold text-[#003d6b] transition hover:text-[#e63d7a]"
+            data-i18n="nav_specialities">Specialities</a>
+          <a href="#care" class="text-sm font-semibold text-[#003d6b] transition hover:text-[#e63d7a]"
+            data-i18n="nav_care">Care Model</a>
+          <a href="#stories" class="text-sm font-semibold text-[#003d6b] transition hover:text-[#e63d7a]"
+            data-i18n="nav_stories">Stories</a>
+          <a href="#faq" class="text-sm font-semibold text-[#003d6b] transition hover:text-[#e63d7a]"
+            data-i18n="nav_faq">FAQ</a>
+          <!-- Language Switcher -->
+          <div class="lang-switcher">
+            <button class="lang-toggle" id="lang-toggle">
+              <iconify-icon icon="lucide:globe" style="font-size:1rem"></iconify-icon>
+              <span id="lang-current">EN</span>
+              <iconify-icon icon="lucide:chevron-down" style="font-size:0.8rem"></iconify-icon>
+            </button>
+            <div class="lang-dropdown" id="lang-dropdown">
+              <button class="lang-option active" data-lang="en"><span class="lang-flag">🇬🇧</span> English</button>
+              <button class="lang-option" data-lang="te"><span class="lang-flag">🇮🇳</span> తెలుగు</button>
+              <button class="lang-option" data-lang="hi"><span class="lang-flag">🇮🇳</span> हिन्दी</button>
+            </div>
+          </div>
+          <a href="https://maps.app.goo.gl/nPAwKWUVKoqMTYmG8" target="_blank" class="flex items-center gap-1.5 rounded-full border border-[#e63d7a]/20 bg-[#fff0f6] px-3 py-1.5 text-xs font-bold text-[#e63d7a] transition hover:bg-[#fde6ef]">
+            <iconify-icon icon="lucide:star" style="fill:currentColor;"></iconify-icon>
+            <span class="text-sm">5.0</span>
+            <span class="hidden xl:inline">Google Reviews</span>
+          </a>
+          <a href="#book"
+            class="rounded-full bg-[#003d6b] px-5 py-3 text-sm font-bold text-white shadow-[0_12px_30px_rgba(0,61,107,0.18)] transition hover:bg-[#012f52]"
+            data-i18n="nav_book_visit">Book
+            Visit</a>
+        </nav>
+
+        <!-- Mobile actions -->
+        <div class="flex items-center gap-3 lg:hidden">
+          <a href="#book"
+            class="inline-flex items-center rounded-full border border-[#003d6b]/15 bg-white px-4 py-2 text-sm font-bold text-[#003d6b] shadow-sm"
+            data-i18n="nav_book">Book</a>
+          <button id="menu-btn"
+            class="flex h-10 w-10 items-center justify-center rounded-full border border-[#003d6b]/10 bg-white/80">
+            <iconify-icon icon="lucide:menu" class="text-xl text-[#003d6b]"></iconify-icon>
+          </button>
+        </div>
+      </div>
+    </header>
+<section class="front-hero" id="front-hero">
+  <div class="hero-content flex flex-col items-center justify-center text-center px-5 max-w-5xl mx-auto">
+    <h1 class="text-5xl sm:text-6xl md:text-7xl font-black text-[#003d6b] tracking-tight heading-font leading-tight">
+      Sandhya's Women & Speciality Clinics
+    </h1>
+    <p class="mt-6 text-lg sm:text-xl text-[#003d6b]/80 font-medium tracking-wide">
+      Expert Women's Healthcare in Kakinada
+    </p>
+  </div>
+</section>
+    <main class="relative z-10">
+
+      <!-- ══ DOCTOR CARD ══ -->
+      <section class="mx-auto w-full max-w-5xl px-5 py-12 sm:px-8 lg:px-10 relative z-30" id="doctor">
+        <div class="rounded-3xl border border-[#e63d7a]/30 bg-gradient-to-br from-[#003d6b] to-[#012f52] p-6 sm:p-12 shadow-[0_20px_60px_rgba(0,61,107,0.4)] backdrop-blur-md flex flex-col md:flex-row items-center gap-10 relative overflow-hidden" data-aos="fade-up">
+          <!-- Highlight decorative elements -->
+          <div class="absolute top-0 right-0 w-64 h-64 bg-[#e63d7a] rounded-full blur-[100px] opacity-20 pointer-events-none"></div>
+          <div class="absolute bottom-0 left-0 w-48 h-48 bg-[#fec5db] rounded-full blur-[80px] opacity-10 pointer-events-none"></div>
+
+          <div class="shrink-0 relative z-10">
+            <img src="assets/dr_sandhya_portrait.png" alt="Dr. Sandhya Peethani" class="h-56 w-56 rounded-full object-cover shadow-[0_10px_30px_rgba(230,61,122,0.3)] border-4 border-[#e63d7a]">
+            <div class="absolute bottom-2 right-4 bg-[#e63d7a] rounded-full p-3 shadow-lg border-2 border-white">
+              <iconify-icon icon="lucide:stethoscope" class="text-2xl text-white"></iconify-icon>
+            </div>
+          </div>
+          <div class="text-center md:text-left z-10 text-white">
+            <div class="inline-block bg-[#e63d7a]/20 border border-[#e63d7a]/50 text-[#fec5db] px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase mb-4">Featured Specialist</div>
+            <h3 class="text-4xl font-extrabold text-white mb-2 heading-font">Dr. Sandhya Peethani</h3>
+            <p class="text-xs font-bold text-[#fec5db] uppercase tracking-widest mb-4">Senior Obstetrician & Gynecologist</p>
+            <p class="text-base text-slate-300 leading-relaxed mb-8 max-w-lg">
+              With over 15 years of expertise, Dr. Sandhya is dedicated to providing compassionate, comprehensive care for women at every stage of their health journey.
+            </p>
+            <a href="#book" class="inline-flex items-center gap-2 rounded-full bg-[#e63d7a] px-8 py-4 text-sm font-bold text-white shadow-lg transition hover:bg-[#cf2e69] hover:shadow-xl hover:-translate-y-1 transform duration-200">
+              Book Appointment <iconify-icon icon="lucide:arrow-right"></iconify-icon>
+            </a>
+          </div>
+        </div>
+      </section>
+      <!-- ══ SERVICES ══ -->
+      <section id="services" class="mx-auto w-full max-w-7xl px-5 py-8 sm:px-8 lg:px-10 lg:py-12">
+        <div
+          class="rounded-[36px] border border-white/80 bg-white/80 p-6 shadow-[0_24px_70px_rgba(0,61,107,0.08)] sm:p-8 lg:p-10"
+          data-aos="fade-up" data-aos-delay="200">
+          <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <div class="max-w-2xl">
+              <p class="text-xs font-semibold uppercase tracking-[0.32em] text-[#e63d7a]" data-i18n="svc_label">Key
+                Services</p>
+              <h3 class="mt-3 text-3xl font-extrabold tracking-tight text-[#003d6b] sm:text-4xl"
+                data-i18n="svc_heading">A clinic experience
+                built on trust, expertise, and empathy.</h3>
+            </div>
+            <p class="max-w-xl text-sm leading-7 text-slate-600 sm:text-base" data-i18n="svc_desc">Designed to feel
+              premium yet approachable,
+              every service touchpoint supports clarity, comfort, and dependable care for women and families.</p>
+          </div>
+
+          <!-- Specialities Grid -->
+          <div id="specialities" class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+
+            <!-- 1. Gynaecology -->
+            <div class="group rounded-[20px] border border-[#e63d7a]/15 bg-gradient-to-br from-[#fff7fb] to-[#fffdfb] p-5 text-center transition hover:-translate-y-1 hover:shadow-[0_14px_36px_rgba(230,61,122,0.10)]" data-aos="fade-up">
+              <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#e63d7a] text-white shadow-[0_10px_24px_rgba(230,61,122,0.2)] group-hover:scale-110 transition">
+                <iconify-icon icon="lucide:heart" class="text-2xl"></iconify-icon>
+              </div>
+              <h4 class="mt-4 text-sm font-extrabold text-[#003d6b]" data-i18n="spec_1_title">Gynaecology</h4>
+            </div>
+
+            <!-- 2. Obstetrics -->
+            <div class="group rounded-[20px] border border-[#003d6b]/10 bg-gradient-to-br from-[#f0f6fb] to-[#fffdfb] p-5 text-center transition hover:-translate-y-1 hover:shadow-[0_14px_36px_rgba(0,61,107,0.08)]" data-aos="fade-up" data-aos-delay="50">
+              <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#003d6b] text-white shadow-[0_10px_24px_rgba(0,61,107,0.18)] group-hover:scale-110 transition">
+                <iconify-icon icon="lucide:baby" class="text-2xl"></iconify-icon>
+              </div>
+              <h4 class="mt-4 text-sm font-extrabold text-[#003d6b]" data-i18n="spec_2_title">Obstetrics</h4>
+            </div>
+
+            <!-- 3. Pain Clinic -->
+            <div class="group rounded-[20px] border border-[#e63d7a]/15 bg-gradient-to-br from-[#fff7fb] to-[#fffdfb] p-5 text-center transition hover:-translate-y-1 hover:shadow-[0_14px_36px_rgba(230,61,122,0.10)]" data-aos="fade-up" data-aos-delay="100">
+              <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#e63d7a] text-white shadow-[0_10px_24px_rgba(230,61,122,0.2)] group-hover:scale-110 transition">
+                <iconify-icon icon="lucide:zap" class="text-2xl"></iconify-icon>
+              </div>
+              <h4 class="mt-4 text-sm font-extrabold text-[#003d6b]" data-i18n="spec_3_title">Pain Clinic</h4>
+            </div>
+
+            <!-- 4. Urology -->
+            <div class="group rounded-[20px] border border-[#003d6b]/10 bg-gradient-to-br from-[#f0f6fb] to-[#fffdfb] p-5 text-center transition hover:-translate-y-1 hover:shadow-[0_14px_36px_rgba(0,61,107,0.08)]" data-aos="fade-up" data-aos-delay="150">
+              <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#003d6b] text-white shadow-[0_10px_24px_rgba(0,61,107,0.18)] group-hover:scale-110 transition">
+                <iconify-icon icon="lucide:droplets" class="text-2xl"></iconify-icon>
+              </div>
+              <h4 class="mt-4 text-sm font-extrabold text-[#003d6b]" data-i18n="spec_4_title">Urology</h4>
+            </div>
+
+            <!-- 5. General Surgery -->
+            <div class="group rounded-[20px] border border-[#e63d7a]/15 bg-gradient-to-br from-[#fff7fb] to-[#fffdfb] p-5 text-center transition hover:-translate-y-1 hover:shadow-[0_14px_36px_rgba(230,61,122,0.10)]" data-aos="fade-up" data-aos-delay="200">
+              <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#e63d7a] text-white shadow-[0_10px_24px_rgba(230,61,122,0.2)] group-hover:scale-110 transition">
+                <iconify-icon icon="lucide:scissors" class="text-2xl"></iconify-icon>
+              </div>
+              <h4 class="mt-4 text-sm font-extrabold text-[#003d6b]" data-i18n="spec_5_title">General Surgery</h4>
+            </div>
+
+            <!-- 6. Pregnancy Yoga -->
+            <div class="group rounded-[20px] border border-[#003d6b]/10 bg-gradient-to-br from-[#f0f6fb] to-[#fffdfb] p-5 text-center transition hover:-translate-y-1 hover:shadow-[0_14px_36px_rgba(0,61,107,0.08)]" data-aos="fade-up" data-aos-delay="250">
+              <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#003d6b] text-white shadow-[0_10px_24px_rgba(0,61,107,0.18)] group-hover:scale-110 transition">
+                <iconify-icon icon="lucide:flower-2" class="text-2xl"></iconify-icon>
+              </div>
+              <h4 class="mt-4 text-sm font-extrabold text-[#003d6b]" data-i18n="spec_6_title">Pregnancy Yoga</h4>
+            </div>
+
+            <!-- 7. General Medicine -->
+            <div class="group rounded-[20px] border border-[#e63d7a]/15 bg-gradient-to-br from-[#fff7fb] to-[#fffdfb] p-5 text-center transition hover:-translate-y-1 hover:shadow-[0_14px_36px_rgba(230,61,122,0.10)]" data-aos="fade-up" data-aos-delay="300">
+              <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#e63d7a] text-white shadow-[0_10px_24px_rgba(230,61,122,0.2)] group-hover:scale-110 transition">
+                <iconify-icon icon="lucide:stethoscope" class="text-2xl"></iconify-icon>
+              </div>
+              <h4 class="mt-4 text-sm font-extrabold text-[#003d6b]" data-i18n="spec_7_title">General Medicine</h4>
+            </div>
+
+            <!-- 8. Paediatrics -->
+            <div class="group rounded-[20px] border border-[#003d6b]/10 bg-gradient-to-br from-[#f0f6fb] to-[#fffdfb] p-5 text-center transition hover:-translate-y-1 hover:shadow-[0_14px_36px_rgba(0,61,107,0.08)]" data-aos="fade-up" data-aos-delay="350">
+              <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#003d6b] text-white shadow-[0_10px_24px_rgba(0,61,107,0.18)] group-hover:scale-110 transition">
+                <iconify-icon icon="lucide:smile" class="text-2xl"></iconify-icon>
+              </div>
+              <h4 class="mt-4 text-sm font-extrabold text-[#003d6b]" data-i18n="spec_8_title">Paediatrics</h4>
+            </div>
+
+            <!-- 9. Psychiatry -->
+            <div class="group rounded-[20px] border border-[#e63d7a]/15 bg-gradient-to-br from-[#fff7fb] to-[#fffdfb] p-5 text-center transition hover:-translate-y-1 hover:shadow-[0_14px_36px_rgba(230,61,122,0.10)]" data-aos="fade-up" data-aos-delay="400">
+              <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#e63d7a] text-white shadow-[0_10px_24px_rgba(230,61,122,0.2)] group-hover:scale-110 transition">
+                <iconify-icon icon="lucide:brain" class="text-2xl"></iconify-icon>
+              </div>
+              <h4 class="mt-4 text-sm font-extrabold text-[#003d6b]" data-i18n="spec_9_title">Psychiatry</h4>
+            </div>
+
+            <!-- 10. Child Psychology -->
+            <div class="group rounded-[20px] border border-[#003d6b]/10 bg-gradient-to-br from-[#f0f6fb] to-[#fffdfb] p-5 text-center transition hover:-translate-y-1 hover:shadow-[0_14px_36px_rgba(0,61,107,0.08)]" data-aos="fade-up" data-aos-delay="450">
+              <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#003d6b] text-white shadow-[0_10px_24px_rgba(0,61,107,0.18)] group-hover:scale-110 transition">
+                <iconify-icon icon="lucide:puzzle" class="text-2xl"></iconify-icon>
+              </div>
+              <h4 class="mt-4 text-sm font-extrabold text-[#003d6b]" data-i18n="spec_10_title">Child Psychology</h4>
+            </div>
+
+          </div>
+
+          <!-- Medical Services We Provide -->
+          <div class="mt-8 rounded-[28px] border border-[#003d6b]/10 bg-gradient-to-r from-[#f0f6fb] via-[#fffdfb] to-[#fff7fb] p-6 sm:p-8" data-aos="fade-up" data-aos-delay="100">
+            <h4 class="text-xl font-extrabold text-[#003d6b] mb-6" data-i18n="spec_services_heading">Medical Services We Provide</h4>
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+              <!-- Women's Health Column -->
+              <div>
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#e63d7a] mb-3" data-i18n="spec_women_label">Women's Health</p>
+                <ul class="space-y-2.5">
+                  <li class="flex items-start gap-2.5 text-sm text-slate-700">
+                    <iconify-icon icon="lucide:check-circle" class="text-[#e63d7a] mt-0.5 shrink-0"></iconify-icon>
+                    <span data-i18n="spec_svc_1">Normal Delivery / Caesarean Section</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-sm text-slate-700">
+                    <iconify-icon icon="lucide:check-circle" class="text-[#e63d7a] mt-0.5 shrink-0"></iconify-icon>
+                    <span data-i18n="spec_svc_2">Uterine Tumors (Fibroids)</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-sm text-slate-700">
+                    <iconify-icon icon="lucide:check-circle" class="text-[#e63d7a] mt-0.5 shrink-0"></iconify-icon>
+                    <span data-i18n="spec_svc_3">PCOD (Water Bubbles in the Ovary)</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-sm text-slate-700">
+                    <iconify-icon icon="lucide:check-circle" class="text-[#e63d7a] mt-0.5 shrink-0"></iconify-icon>
+                    <span data-i18n="spec_svc_4">Infertility & Pregnancy Failure</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-sm text-slate-700">
+                    <iconify-icon icon="lucide:check-circle" class="text-[#e63d7a] mt-0.5 shrink-0"></iconify-icon>
+                    <span data-i18n="spec_svc_5">Increased Bleeding & Irregular Periods</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-sm text-slate-700">
+                    <iconify-icon icon="lucide:check-circle" class="text-[#e63d7a] mt-0.5 shrink-0"></iconify-icon>
+                    <span data-i18n="spec_svc_6">Vaginal Infections</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-sm text-slate-700">
+                    <iconify-icon icon="lucide:check-circle" class="text-[#e63d7a] mt-0.5 shrink-0"></iconify-icon>
+                    <span data-i18n="spec_svc_7">Prolapse of the Uterus</span>
+                  </li>
+                </ul>
+              </div>
+              <!-- Speciality Services Column -->
+              <div>
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#003d6b] mb-3" data-i18n="spec_other_label">Speciality Services</p>
+                <ul class="space-y-2.5">
+                  <li class="flex items-start gap-2.5 text-sm text-slate-700">
+                    <iconify-icon icon="lucide:check-circle" class="text-[#003d6b] mt-0.5 shrink-0"></iconify-icon>
+                    <span data-i18n="spec_svc_8">Acute & Chronic Pain Management</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-sm text-slate-700">
+                    <iconify-icon icon="lucide:check-circle" class="text-[#003d6b] mt-0.5 shrink-0"></iconify-icon>
+                    <span data-i18n="spec_svc_9">Kidney Stones & All Kidney Problems</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-sm text-slate-700">
+                    <iconify-icon icon="lucide:check-circle" class="text-[#003d6b] mt-0.5 shrink-0"></iconify-icon>
+                    <span data-i18n="spec_svc_10">Incontinence</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-sm text-slate-700">
+                    <iconify-icon icon="lucide:check-circle" class="text-[#003d6b] mt-0.5 shrink-0"></iconify-icon>
+                    <span data-i18n="spec_svc_11">All Issues Related to Children</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-sm text-slate-700">
+                    <iconify-icon icon="lucide:check-circle" class="text-[#003d6b] mt-0.5 shrink-0"></iconify-icon>
+                    <span data-i18n="spec_svc_12">Mental Illnesses & Addiction Treatment</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-sm text-slate-700">
+                    <iconify-icon icon="lucide:check-circle" class="text-[#003d6b] mt-0.5 shrink-0"></iconify-icon>
+                    <span data-i18n="spec_svc_13">Autism / ADHD & Behavioural Changes</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-sm text-slate-700">
+                    <iconify-icon icon="lucide:check-circle" class="text-[#003d6b] mt-0.5 shrink-0"></iconify-icon>
+                    <span data-i18n="spec_svc_14">Improper Mental Development in Children</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="mt-6 text-center">
+              <a href="#book"
+                class="inline-flex items-center gap-2 rounded-full bg-[#e63d7a] px-7 py-3.5 text-sm font-extrabold uppercase tracking-[0.12em] text-white shadow-[0_14px_36px_rgba(230,61,122,0.22)] transition hover:-translate-y-0.5 hover:bg-[#cf2e69]">
+                <iconify-icon icon="lucide:calendar-plus" class="text-base"></iconify-icon>
+                <span data-i18n="spec_book_btn">Book a Consultation</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ DOCTOR PROFILE ══ -->
+      <section class="mx-auto w-full max-w-7xl px-5 py-8 sm:px-8 lg:px-10 lg:py-12">
+        <div
+          class="rounded-[36px] border border-white/80 bg-white/80 p-6 shadow-[0_24px_70px_rgba(0,61,107,0.08)] sm:p-8 lg:p-10"
+          data-aos="fade-up">
+          <div class="grid grid-cols-1 gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
+            <!-- Doctor image and Map -->
+            <div class="relative flex flex-col gap-6">
+              <div class="relative">
+                <div
+                  class="overflow-hidden rounded-[28px] border border-[#003d6b]/10 bg-[#f8f3ee] shadow-[0_20px_60px_rgba(0,61,107,0.1)]">
+                  <img src="assets/lobby.png" alt="Clinic Interior"
+                    class="w-full h-64 object-cover object-center lg:h-80" />
+                </div>
+                <div
+                  class="absolute -bottom-4 -right-4 rounded-2xl border border-[#003d6b]/10 bg-white p-4 shadow-[0_12px_30px_rgba(0,61,107,0.10)]">
+                  <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#e63d7a]" data-i18n="doc_est">Est. 2024
+                  </p>
+                  <p class="mt-1 text-xl font-extrabold text-[#003d6b]" data-i18n="doc_years">2+ Years</p>
+                  <p class="text-xs text-slate-500" data-i18n="doc_years_sub">Of clinical excellence</p>
+                </div>
+              </div>
+              
+              <!-- Google Maps Embed -->
+              <div class="mt-4 overflow-hidden rounded-[28px] border border-[#003d6b]/10 bg-[#f8f3ee] shadow-[0_20px_60px_rgba(0,61,107,0.1)] h-48 lg:h-56 relative group">
+                <iframe 
+                  src="https://maps.google.com/maps?q=Sandhya's+Women+&+Speciality+Clinics+Kakinada&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                  width="100%" 
+                  height="100%" 
+                  style="border:0; filter: grayscale(20%) contrast(1.1) brightness(1.05);" 
+                  allowfullscreen="" 
+                  loading="lazy" 
+                  referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+                <a href="https://maps.app.goo.gl/nPAwKWUVKoqMTYmG8" target="_blank" class="absolute inset-0 z-10 flex items-center justify-center bg-[#003d6b]/60 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  <span class="rounded-full bg-white px-5 py-2.5 text-sm font-bold text-[#003d6b] shadow-lg">Get Directions</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Doctor bio -->
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.32em] text-[#e63d7a]" data-i18n="doc_label">Meet our
+                specialist</p>
+              <h3 class="mt-3 text-3xl font-extrabold tracking-tight text-[#003d6b] sm:text-4xl" data-i18n="doc_name">
+                Dr. Sandhya Peethani</h3>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <span
+                  class="rounded-full border border-[#003d6b]/10 bg-[#f0f6fb] px-3 py-1 text-xs font-bold text-[#003d6b]"
+                  data-i18n="doc_qual">MBBS,
+                  MD, DGO</span>
+                <span
+                  class="rounded-full border border-[#e63d7a]/15 bg-[#fff0f6] px-3 py-1 text-xs font-bold text-[#e63d7a]"
+                  data-i18n="doc_role">Senior
+                  Obstetrician & Gynecologist</span>
+              </div>
+              <p class="mt-5 text-sm leading-7 text-slate-600 sm:text-base" data-i18n="doc_bio">With over 15 years of
+                dedicated clinical
+                experience, Dr. Sandhya Peethani is renowned in Kakinada for compassionate care and exceptional medical
+                expertise. She specializes in high-risk obstetrics, complex gynecological disorders, and adolescent
+                health — ensuring every woman feels heard, safe, and empowered.</p>
+              <div class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
+                <div class="rounded-2xl border border-[#003d6b]/10 bg-[#fffdfb] p-4">
+                  <p class="text-2xl font-extrabold text-[#003d6b]" data-i18n="doc_stat1_val">20k+</p>
+                  <p class="mt-1 text-xs text-slate-500" data-i18n="doc_stat1_label">Patients treated</p>
+                </div>
+                <div class="rounded-2xl border border-[#003d6b]/10 bg-[#fffdfb] p-4">
+                  <p class="text-2xl font-extrabold text-[#003d6b]" data-i18n="doc_stat2_val">98%</p>
+                  <p class="mt-1 text-xs text-slate-500" data-i18n="doc_stat2_label">Patient satisfaction</p>
+                </div>
+                <div class="rounded-2xl border border-[#003d6b]/10 bg-[#fffdfb] p-4">
+                  <p class="text-2xl font-extrabold text-[#003d6b]" data-i18n="doc_stat3_val">4.9★</p>
+                  <p class="mt-1 text-xs text-slate-500" data-i18n="doc_stat3_label">Google rating</p>
+                </div>
+              </div>
+              <a href="#book"
+                class="mt-6 inline-flex items-center gap-2 rounded-full bg-[#e63d7a] px-6 py-3 text-sm font-extrabold uppercase tracking-[0.14em] text-white shadow-[0_12px_30px_rgba(230,61,122,0.24)] transition hover:bg-[#cf2e69]">
+                <iconify-icon icon="lucide:calendar-plus" class="text-base"></iconify-icon>
+                <span data-i18n="doc_book_btn">Book Consultation</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ WHY CHOOSE US / STORIES ══ -->
+      <section id="stories"
+        class="mx-auto grid w-full max-w-7xl grid-cols-1 gap-6 px-5 py-8 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:px-10 lg:py-12">
+
+        <!-- Navy credibility panel -->
+        <div
+          class="rounded-[32px] border border-[#003d6b]/10 bg-[#003d6b] p-8 text-white shadow-[0_24px_70px_rgba(0,61,107,0.18)]"
+          data-aos="fade-up">
+          <p class="text-xs font-semibold uppercase tracking-[0.32em] text-[#fec5db]" data-i18n="why_label">Why patients
+            choose us</p>
+          <h3 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl" data-i18n="why_heading">Elegant care with
+            clinical credibility.
+          </h3>
+          <p class="mt-5 text-sm leading-7 text-slate-200 sm:text-base" data-i18n="why_desc">From first consultation to
+            post-visit support,
+            the experience is intentionally calm, clear, and deeply respectful of each patient's needs.</p>
+          <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+              <p class="text-2xl font-extrabold tracking-tight" data-i18n="why_stat1">98%</p>
+              <p class="mt-1 text-sm text-slate-200" data-i18n="why_stat1_desc">Patients report feeling informed and
+                supported.</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+              <p class="text-2xl font-extrabold tracking-tight" data-i18n="why_stat2">Confidential</p>
+              <p class="mt-1 text-sm text-slate-200" data-i18n="why_stat2_desc">Private, respectful consultations in a
+                welcoming setting.</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+              <p class="text-2xl font-extrabold tracking-tight" data-i18n="why_stat3">Same-day</p>
+              <p class="mt-1 text-sm text-slate-200" data-i18n="why_stat3_desc">Appointment support available for urgent
+                consultations.</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+              <p class="text-2xl font-extrabold tracking-tight" data-i18n="why_stat4">Modern</p>
+              <p class="mt-1 text-sm text-slate-200" data-i18n="why_stat4_desc">State-of-the-art diagnostic equipment
+                and facilities.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial -->
+        <article
+          class="rounded-[32px] border border-white/80 bg-white/85 p-8 shadow-[0_24px_70px_rgba(0,61,107,0.08)] sm:p-10"
+          data-aos="fade-up" data-aos-delay="100">
+          <p class="text-xs font-semibold uppercase tracking-[0.32em] text-[#e63d7a]" data-i18n="test_label">Patient
+            testimonials</p>
+          <div class="mt-6 flex items-start gap-4">
+            <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#fde6ef] text-[#e63d7a]">
+              <iconify-icon icon="lucide:quote" class="text-2xl"></iconify-icon>
+            </div>
+            <blockquote class="max-w-2xl text-xl font-semibold leading-9 tracking-tight text-[#003d6b] sm:text-2xl"
+              data-i18n="test_quote1">
+              "Dr. Sadhya is an excellent gynecologist. She is kind, approachable, and very professional. She explains the diagnosis and treatment in a simple and reassuring manner, which really helps reduce anxiety. We felt well cared for and confident in her guidance. Thank you, doctor, for your support care and dedication."
+            </blockquote>
+          </div>
+          <div class="mt-8 flex items-center justify-between border-t border-slate-200 pt-6">
+            <div>
+              <p class="text-base font-extrabold text-[#003d6b]" data-i18n="test_name1">Sai Nemala</p>
+              <p class="mt-1 flex items-center gap-1 text-sm text-[#e63d7a]"><iconify-icon icon="lucide:star" style="fill:currentColor;"></iconify-icon><iconify-icon icon="lucide:star" style="fill:currentColor;"></iconify-icon><iconify-icon icon="lucide:star" style="fill:currentColor;"></iconify-icon><iconify-icon icon="lucide:star" style="fill:currentColor;"></iconify-icon><iconify-icon icon="lucide:star" style="fill:currentColor;"></iconify-icon></p>
+            </div>
+            <a href="https://maps.app.goo.gl/nPAwKWUVKoqMTYmG8" target="_blank" class="text-xs font-bold text-slate-400 hover:text-[#003d6b] transition">View on Google Maps</a>
+          </div>
+
+          <!-- Second testimonial -->
+          <div class="mt-6 flex items-start gap-4">
+            <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#eef4fb] text-[#003d6b]">
+              <iconify-icon icon="lucide:quote" class="text-2xl"></iconify-icon>
+            </div>
+            <blockquote class="max-w-2xl text-lg font-semibold leading-8 tracking-tight text-[#003d6b]"
+              data-i18n="test_quote2">
+              "Exlent treatment good caring, good response Dr sandhya madam and staff. Excellent treatment and friends nature."
+            </blockquote>
+          </div>
+          <div class="mt-6 flex items-center justify-between border-t border-slate-200 pt-6">
+            <div>
+              <p class="text-base font-extrabold text-[#003d6b]" data-i18n="test_name2">Mahesh Babu & Venkat S.</p>
+              <p class="mt-1 flex items-center gap-1 text-sm text-[#e63d7a]"><iconify-icon icon="lucide:star" style="fill:currentColor;"></iconify-icon><iconify-icon icon="lucide:star" style="fill:currentColor;"></iconify-icon><iconify-icon icon="lucide:star" style="fill:currentColor;"></iconify-icon><iconify-icon icon="lucide:star" style="fill:currentColor;"></iconify-icon><iconify-icon icon="lucide:star" style="fill:currentColor;"></iconify-icon></p>
+            </div>
+            <a href="https://maps.app.goo.gl/nPAwKWUVKoqMTYmG8" target="_blank" class="text-xs font-bold text-slate-400 hover:text-[#003d6b] transition">View on Google Maps</a>
+          </div>
+        </article>
+      </section>
+
+      <!-- ══ FAQ ══ -->
+      <section id="faq" class="mx-auto w-full max-w-7xl px-5 py-8 sm:px-8 lg:px-10 lg:py-12">
+        <div
+          class="rounded-[36px] border border-white/80 bg-white/80 p-6 shadow-[0_24px_70px_rgba(0,61,107,0.08)] sm:p-8 lg:p-10"
+          data-aos="fade-up">
+          <div class="mb-8 max-w-2xl">
+            <p class="text-xs font-semibold uppercase tracking-[0.32em] text-[#e63d7a]" data-i18n="faq_label">Common
+              Questions</p>
+            <h3 class="mt-3 text-3xl font-extrabold tracking-tight text-[#003d6b] sm:text-4xl" data-i18n="faq_heading">
+              Frequently Asked
+              Questions</h3>
+            <p class="mt-3 text-sm leading-7 text-slate-600" data-i18n="faq_desc">Everything you need to know before
+              your first visit.</p>
+          </div>
+
+          <div class="divide-y divide-slate-200">
+            <div class="faq-item py-5">
+              <button
+                class="faq-question flex w-full items-center justify-between text-left text-base font-semibold text-[#003d6b]">
+                <span data-i18n="faq_q1">What should I bring to my first appointment?</span>
+                <span
+                  class="faq-icon ml-4 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#f7f2ec] text-[#003d6b]"><iconify-icon
+                    icon="lucide:plus" class="text-sm"></iconify-icon></span>
+              </button>
+              <div class="faq-answer">
+                <p class="mt-4 text-sm leading-7 text-slate-600" data-i18n="faq_a1">Please bring any previous medical
+                  records, past
+                  ultrasound scans, blood test reports, and a list of current medications. If you have a referral
+                  letter, kindly carry that as well.</p>
+              </div>
+            </div>
+            <div class="faq-item py-5">
+              <button
+                class="faq-question flex w-full items-center justify-between text-left text-base font-semibold text-[#003d6b]">
+                <span data-i18n="faq_q2">Do I need an appointment, or do you accept walk-ins?</span>
+                <span
+                  class="faq-icon ml-4 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#f7f2ec] text-[#003d6b]"><iconify-icon
+                    icon="lucide:plus" class="text-sm"></iconify-icon></span>
+              </button>
+              <div class="faq-answer">
+                <p class="mt-4 text-sm leading-7 text-slate-600" data-i18n="faq_a2">While we do accommodate emergency
+                  walk-ins, we highly
+                  recommend booking an appointment in advance to minimise your wait time and ensure Dr. Sandhya can
+                  dedicate ample time to your consultation.</p>
+              </div>
+            </div>
+            <div class="faq-item py-5">
+              <button
+                class="faq-question flex w-full items-center justify-between text-left text-base font-semibold text-[#003d6b]">
+                <span data-i18n="faq_q3">What pregnancy care services do you offer?</span>
+                <span
+                  class="faq-icon ml-4 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#f7f2ec] text-[#003d6b]"><iconify-icon
+                    icon="lucide:plus" class="text-sm"></iconify-icon></span>
+              </button>
+              <div class="faq-answer">
+                <p class="mt-4 text-sm leading-7 text-slate-600" data-i18n="faq_a3">We offer complete maternity care
+                  including
+                  pre-conception counseling, routine antenatal checkups, high-risk pregnancy management, ultrasound
+                  diagnostics, and full postnatal care.</p>
+              </div>
+            </div>
+            <div class="faq-item py-5">
+              <button
+                class="faq-question flex w-full items-center justify-between text-left text-base font-semibold text-[#003d6b]">
+                <span data-i18n="faq_q4">Are ultrasound facilities available at the clinic?</span>
+                <span
+                  class="faq-icon ml-4 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#f7f2ec] text-[#003d6b]"><iconify-icon
+                    icon="lucide:plus" class="text-sm"></iconify-icon></span>
+              </button>
+              <div class="faq-answer">
+                <p class="mt-4 text-sm leading-7 text-slate-600" data-i18n="faq_a4">Yes, we are equipped with modern
+                  diagnostic and
+                  ultrasound imaging technology to provide accurate and immediate assessments during your visit.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ BOOKING CTA ══ -->
+      <section id="book" class="mx-auto w-full max-w-7xl px-5 pb-16 pt-8 sm:px-8 lg:px-10 lg:pb-20 lg:pt-12">
+        <div
+          class="overflow-hidden rounded-[36px] border border-[#e63d7a]/10 bg-gradient-to-r from-[#fff7fb] via-white to-[#f7f2ec] shadow-[0_28px_80px_rgba(0,61,107,0.08)]"
+          data-aos="fade-up">
+          <div class="grid grid-cols-1 gap-8 p-8 sm:p-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-start lg:p-12">
+
+            <!-- Form side -->
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.32em] text-[#e63d7a]" data-i18n="book_label">Book
+                your visit</p>
+              <h3 class="mt-3 text-3xl font-extrabold tracking-tight text-[#003d6b] sm:text-4xl"
+                data-i18n="book_heading">Take the next step
+                toward expert, compassionate care.</h3>
+              <p class="mt-4 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base" data-i18n="book_desc">Schedule a
+                consultation for
+                routine checkups, specialised treatment, second opinions, or ongoing wellness guidance.</p>
+
+              <form id="appointment-form" class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div class="sm:col-span-2">
+                  <label class="mb-2 block text-xs font-bold uppercase tracking-[0.18em] text-[#003d6b]"
+                    data-i18n="book_fullname">Full
+                    Name</label>
+                  <input id="f-name" type="text" required placeholder="Enter your full name"
+                    data-i18n-placeholder="book_placeholder_name"
+                    class="w-full rounded-2xl border border-[#003d6b]/10 bg-white px-4 py-3.5 text-sm font-medium text-slate-700 outline-none placeholder:text-slate-400 focus:border-[#e63d7a]/40 focus:ring-2 focus:ring-[#e63d7a]/10 transition" />
+                </div>
+                <div>
+                  <label class="mb-2 block text-xs font-bold uppercase tracking-[0.18em] text-[#003d6b]"
+                    data-i18n="book_phone">Phone
+                    Number</label>
+                  <input id="f-phone" type="tel" required placeholder="Mobile number"
+                    data-i18n-placeholder="book_placeholder_phone"
+                    class="w-full rounded-2xl border border-[#003d6b]/10 bg-white px-4 py-3.5 text-sm font-medium text-slate-700 outline-none placeholder:text-slate-400 focus:border-[#e63d7a]/40 focus:ring-2 focus:ring-[#e63d7a]/10 transition" />
+                </div>
+                <div>
+                  <label class="mb-2 block text-xs font-bold uppercase tracking-[0.18em] text-[#003d6b]"
+                    data-i18n="book_service">Service
+                    Required</label>
+                  <select id="f-service" required
+                    class="w-full rounded-2xl border border-[#003d6b]/10 bg-white px-4 py-3.5 text-sm font-medium text-slate-700 outline-none focus:border-[#e63d7a]/40 focus:ring-2 focus:ring-[#e63d7a]/10 transition">
+                    <option value="" disabled selected data-i18n-option="book_placeholder_service">Select service...
+                    </option>
+                    <option data-i18n-option="book_opt1">Pregnancy Care</option>
+                    <option data-i18n-option="book_opt2">Gynecology Consult</option>
+                    <option data-i18n-option="book_opt3">PCOS Management</option>
+                    <option data-i18n-option="book_opt4">Ultrasound / Scan</option>
+                    <option data-i18n-option="book_opt5">General Wellness Checkup</option>
+                    <option data-i18n-option="book_opt6">Pain Clinic</option>
+                    <option data-i18n-option="book_opt7">Urology</option>
+                    <option data-i18n-option="book_opt8">General Surgery</option>
+                    <option data-i18n-option="book_opt9">Pregnancy Yoga</option>
+                    <option data-i18n-option="book_opt10">General Medicine</option>
+                    <option data-i18n-option="book_opt11">Paediatrics</option>
+                    <option data-i18n-option="book_opt12">Psychiatry</option>
+                    <option data-i18n-option="book_opt13">Child Psychology</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="mb-2 block text-xs font-bold uppercase tracking-[0.18em] text-[#003d6b]"
+                    data-i18n="book_date">Preferred
+                    Date</label>
+                  <input id="f-date" type="date" required
+                    class="w-full rounded-2xl border border-[#003d6b]/10 bg-white px-4 py-3.5 text-sm font-medium text-slate-700 outline-none focus:border-[#e63d7a]/40 focus:ring-2 focus:ring-[#e63d7a]/10 transition" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="mb-2 block text-xs font-bold uppercase tracking-[0.18em] text-[#003d6b]"
+                    data-i18n="book_message">Message
+                    (Optional)</label>
+                  <textarea id="f-msg" rows="3" placeholder="Briefly describe your concern..."
+                    data-i18n-placeholder="book_placeholder_msg"
+                    class="w-full rounded-2xl border border-[#003d6b]/10 bg-white px-4 py-3.5 text-sm font-medium text-slate-700 outline-none placeholder:text-slate-400 focus:border-[#e63d7a]/40 focus:ring-2 focus:ring-[#e63d7a]/10 resize-none transition"></textarea>
+                </div>
+                <div class="sm:col-span-2">
+                  <button type="submit" id="btn-submit"
+                    class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#e63d7a] px-7 py-4 text-sm font-extrabold uppercase tracking-[0.14em] text-white shadow-[0_18px_40px_rgba(230,61,122,0.24)] transition hover:-translate-y-0.5 hover:bg-[#cf2e69] sm:w-auto">
+                    <iconify-icon icon="lucide:calendar-check" class="text-lg"></iconify-icon>
+                    <span data-i18n="book_submit">Schedule Appointment</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Contact info side -->
+            <div class="flex flex-col gap-5">
+              <div class="rounded-[24px] border border-[#003d6b]/10 bg-[#003d6b] p-6 text-white">
+                <p class="text-xs font-semibold uppercase tracking-[0.28em] text-[#fec5db] mb-4"
+                  data-i18n="contact_label">Contact Details</p>
+                <div class="space-y-4">
+                  <div class="flex items-start gap-3">
+                    <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10">
+                      <iconify-icon icon="lucide:phone" class="text-base text-white"></iconify-icon>
+                    </div>
+                    <div>
+                      <p class="text-xs text-slate-300 mb-0.5" data-i18n="contact_priority">Priority Booking</p>
+                      <a href="tel:+917382746688"
+                        class="text-sm font-bold text-white hover:text-[#fec5db] transition">+91 7382746688</a>
+                    </div>
+                  </div>
+                  <div class="flex items-start gap-3">
+                    <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10">
+                      <iconify-icon icon="lucide:clock" class="text-base text-white"></iconify-icon>
+                    </div>
+                    <div>
+                      <p class="text-xs text-slate-300 mb-0.5" data-i18n="contact_hours_label">Working Hours</p>
+                      <p class="text-sm font-bold text-white" data-i18n="contact_hours">Mon–Sat: 9 AM – 8 PM</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start gap-3">
+                    <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10">
+                      <iconify-icon icon="lucide:map-pin" class="text-base text-white"></iconify-icon>
+                    </div>
+                    <div>
+                      <p class="text-xs text-slate-300 mb-0.5" data-i18n="contact_address_label">Address</p>
+                      <p class="text-sm font-bold text-white">
+                        <a href="https://maps.app.goo.gl/6XXPBHE2o1KP4G4ZA" target="_blank" rel="noopener"
+                          class="hover:text-[#fec5db] transition" data-i18n="contact_address">
+                          Medical Center Road,<br>Kakinada, AP 533001
+                        </a>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <a href="doctors.html"
+                class="group flex items-center justify-between rounded-[24px] border border-[#003d6b]/10 bg-[#fffdfb] p-6 shadow-sm transition hover:shadow-[0_12px_30px_rgba(0,61,107,0.08)] hover:-translate-y-0.5">
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-[0.22em] text-[#e63d7a]"
+                    data-i18n="contact_find_specialist">Find a specialist</p>
+                  <p class="mt-1 text-base font-extrabold text-[#003d6b]" data-i18n="contact_browse_doctors">Browse Our
+                    Doctors</p>
+                  <p class="mt-1 text-xs text-slate-500" data-i18n="contact_browse_sub">View profiles, credentials &amp;
+                    availability</p>
+                </div>
+                <div
+                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#003d6b] text-white shadow-sm group-hover:bg-[#e63d7a] transition">
+                  <iconify-icon icon="lucide:arrow-right" class="text-base"></iconify-icon>
+                </div>
+              </a>
+
+              <a href="https://wa.me/917382746688" target="_blank" rel="noopener"
+                class="inline-flex items-center justify-center gap-2 rounded-full border border-green-200 bg-green-50 px-6 py-4 text-sm font-bold text-green-700 shadow-sm transition hover:bg-green-100">
+                <iconify-icon icon="lucide:message-circle" class="text-xl text-green-600"></iconify-icon>
+                <span data-i18n="contact_whatsapp">WhatsApp Us Directly</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ══ FOOTER ══ -->
+    <footer class="border-t border-[#003d6b]/10 bg-[#003d6b] text-white">
+      <div class="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:px-10">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-4">
+          <div class="lg:col-span-2">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="flex h-10 w-10 items-center justify-center rounded-full bg-white/10">
+                <iconify-icon icon="lucide:heart-pulse" class="text-xl text-[#fec5db]"></iconify-icon>
+              </div>
+              <div>
+                <p class="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#fec5db]"
+                  data-i18n="nav_healthcare">Women's Healthcare</p>
+                <p class="text-sm font-extrabold tracking-tight" data-i18n="nav_clinic_name">SANDHYA'S Clinics</p>
+              </div>
+            </div>
+            <p class="text-sm leading-7 text-slate-300 max-w-sm" data-i18n="footer_desc">Premium, compassionate, and
+              advanced women's healthcare
+              in Kakinada. Expert care for pregnancy, gynecology, and holistic wellness.</p>
+            <div class="mt-5 flex gap-3">
+              <a href="#"
+                class="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-[#e63d7a]"><iconify-icon
+                  icon="lucide:facebook" class="text-sm"></iconify-icon></a>
+              <a href="#"
+                class="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-[#e63d7a]"><iconify-icon
+                  icon="lucide:instagram" class="text-sm"></iconify-icon></a>
+              <a href="https://wa.me/917382746688"
+                class="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-green-500"><iconify-icon
+                  icon="lucide:message-circle" class="text-sm"></iconify-icon></a>
+            </div>
+          </div>
+
+          <div>
+            <h5 class="text-xs font-bold uppercase tracking-[0.24em] text-[#fec5db] mb-4" data-i18n="footer_services">
+              Services</h5>
+            <ul class="space-y-2 text-sm text-slate-300">
+              <li><a href="#services" class="hover:text-white transition" data-i18n="footer_svc1">Pregnancy Care</a>
+              </li>
+              <li><a href="#services" class="hover:text-white transition" data-i18n="footer_svc2">General Gynecology</a>
+              </li>
+              <li><a href="#services" class="hover:text-white transition" data-i18n="footer_svc3">PCOS Treatment</a>
+              </li>
+              <li><a href="#services" class="hover:text-white transition" data-i18n="footer_svc4">Ultrasound &
+                  Diagnostics</a></li>
+              <li><a href="#services" class="hover:text-white transition" data-i18n="footer_svc5">Women's Wellness</a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h5 class="text-xs font-bold uppercase tracking-[0.24em] text-[#fec5db] mb-4" data-i18n="footer_contact">
+              Contact</h5>
+            <address class="not-italic text-sm leading-7 text-slate-300">
+              <a href="https://maps.app.goo.gl/6XXPBHE2o1KP4G4ZA" target="_blank" rel="noopener"
+                class="hover:text-white transition">
+                Medical Center Road,<br>
+                Kakinada, AP 533001
+              </a><br>
+              <a href="tel:+91 7382746688" class="hover:text-white transition">+91 7382746688</a><br>
+              <a href="mailto:care@sandhyasclinic.com" class="hover:text-white transition">care@sandhyasclinic.com</a>
+            </address>
+            <a href="doctors.html"
+              class="mt-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold text-white transition hover:bg-[#e63d7a]">
+              <iconify-icon icon="lucide:users" class="text-sm"></iconify-icon>
+              <span data-i18n="footer_view_doctors">View Our Doctors</span>
+            </a>
+          </div>
+        </div>
+
+        <div
+          class="mt-10 flex flex-col gap-3 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <p class="text-xs text-slate-400" data-i18n="footer_copyright">&copy; 2026 Sandhya's Women & Speciality
+            Clinics. All rights reserved.</p>
+          <div class="flex gap-5 text-xs text-slate-400">
+            <a href="#" class="hover:text-white transition" data-i18n="footer_privacy">Privacy Policy</a>
+            <a href="#" class="hover:text-white transition" data-i18n="footer_terms">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating WhatsApp button -->
+    <a href="https://wa.me/917382746688" target="_blank" rel="noopener"
+      class="fixed bottom-6 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-green-500 text-white shadow-[0_8px_30px_rgba(34,197,94,0.4)] transition hover:scale-110 hover:bg-green-600"
+      title="Chat on WhatsApp">
+      <iconify-icon icon="lucide:message-circle" class="text-2xl"></iconify-icon>
+    </a>
+
+  </div>
+
+  <!-- ══ BOOKING SUCCESS MODAL ══ -->
+  <div id="booking-modal">
+    <div class="modal-backdrop" id="modal-close-bg"></div>
+    <div class="modal-box">
+      <div class="modal-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+      </div>
+      <h3 class="text-xl font-extrabold text-[#003d6b] mb-2">Booking Sent via WhatsApp! ✓</h3>
+      <p class="text-sm text-slate-600 leading-6" id="modal-summary">Your appointment details have been sent to us on WhatsApp. We will confirm your slot shortly. Please check WhatsApp to ensure the message was delivered. 📲</p>
+      <button id="modal-close-btn"
+        class="mt-3 rounded-full bg-[#003d6b] px-6 py-3 text-sm font-bold text-white w-full hover:bg-[#012f52] transition"
+        data-i18n="modal_close">Close</button>
+    </div>
+  </div>
+
+  <script>
+    // Scroll Progress bar
+    let rAFPending = false;
+    let lastScrollProg = -1;
+
+    function renderScroll() {
+      rAFPending = false;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+
+      if (Math.abs(progress - lastScrollProg) < 0.00005) return;
+      lastScrollProg = progress;
+
+      // Update progress bar
+      if (revealProgress) revealProgress.style.width = (progress * 100) + '%';
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!rAFPending) { requestAnimationFrame(renderScroll); rAFPending = true; }
+    }, { passive: true });
+
+    // ════════════════════════════════════════
+    //  ORIGINAL SITE SCRIPTS
+    // ════════════════════════════════════════
+
+    // ── Mobile Menu
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuClose = document.getElementById('mobile-menu-close');
+    menuBtn?.addEventListener('click', () => mobileMenu.classList.add('open'));
+    menuClose?.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    mobileMenu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+    // ── Scroll Reveal (now handled by AOS library) ──
+
+    // ── FAQ Accordion
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+
+    // ── Booking Form → Modal
+    (function () {
+      const form = document.getElementById('appointment-form');
+      const modal = document.getElementById('booking-modal');
+      const closeBtn = document.getElementById('modal-close-btn');
+      const closeBg = document.getElementById('modal-close-bg');
+      const waBtn = document.getElementById('btn-wa-book');
+      const dateInput = document.getElementById('f-date');
+
+      // Set today as minimum bookable date
+      if (dateInput) {
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+      }
+
+      // Helper to show/hide modal safely
+      function openModal() { if (modal) modal.classList.add('open'); }
+      function closeModal() { if (modal) modal.classList.remove('open'); }
+
+      // Close triggers
+      closeBtn?.addEventListener('click', closeModal);
+      closeBg?.addEventListener('click', closeModal);
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+      // Visual validation helper
+      function markField(el, valid) {
+        if (!el) return;
+        el.style.borderColor = valid ? '' : '#e63d7a';
+        el.style.boxShadow = valid ? '' : '0 0 0 3px rgba(230,61,122,0.15)';
+      }
+      function clearMarks() {
+        ['f-name', 'f-phone', 'f-service', 'f-date'].forEach(id => markField(document.getElementById(id), true));
+      }
+
+      // ── WhatsApp number (no spaces, no +)
+      const WA_NUMBER = '917382746688';
+
+      // Format date nicely: 2025-06-12 → 12 Jun 2025
+      function formatDate(dateStr) {
+        if (!dateStr) return dateStr;
+        const d = new Date(dateStr + 'T00:00:00');
+        return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      }
+
+      // Form submit → validate → open WhatsApp → show success modal
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nameEl    = document.getElementById('f-name');
+          const phoneEl   = document.getElementById('f-phone');
+          const serviceEl = document.getElementById('f-service');
+          const dateEl    = document.getElementById('f-date');
+          const msgEl     = document.getElementById('f-msg');
+
+          let valid = true;
+          clearMarks();
+
+          if (!nameEl?.value.trim())  { markField(nameEl, false);    valid = false; }
+          if (!phoneEl?.value.trim()) { markField(phoneEl, false);   valid = false; }
+          if (!serviceEl?.value)      { markField(serviceEl, false); valid = false; }
+          if (!dateEl?.value)         { markField(dateEl, false);    valid = false; }
+
+          if (!valid) return;
+
+          const name    = nameEl.value.trim();
+          const phone   = phoneEl.value.trim();
+          const service = serviceEl.value;
+          const date    = formatDate(dateEl.value);
+          const msg     = msgEl?.value.trim() || '';
+
+          // Build the WhatsApp message
+          const lines = [
+            '🏥 *New Appointment Request*',
+            '─────────────────────',
+            `👤 *Name:*    ${name}`,
+            `📞 *Phone:*   ${phone}`,
+            `💊 *Service:* ${service}`,
+            `📅 *Date:*    ${date}`,
+          ];
+          if (msg) lines.push(`📝 *Note:*    ${msg}`);
+          lines.push('─────────────────────');
+          lines.push('_Sent via Sandhya\'s Clinic website_');
+
+          const waText = encodeURIComponent(lines.join('\n'));
+          const waURL  = `https://wa.me/${WA_NUMBER}?text=${waText}`;
+
+          // Save locally for reference
+          localStorage.setItem('sandhya_clinic_booking', JSON.stringify({ name, phone, service, date, msg }));
+
+          // Open WhatsApp in new tab
+          window.open(waURL, '_blank', 'noopener,noreferrer');
+
+          // Show success modal & reset form
+          openModal();
+          form.reset();
+          clearMarks();
+        });
+
+        // Clear red border as user fixes each field
+        form.querySelectorAll('input, select, textarea').forEach(el => {
+          el.addEventListener('input', () => markField(el, true));
+          el.addEventListener('change', () => markField(el, true));
+        });
+      }
+
+
+    })();
+
+    // ── Parallax scroll effect for hero content ──
+    document.addEventListener('scroll', () => {
+      const heroContent = document.querySelector('.hero-content');
+      if (heroContent) {
+        const scrolled = window.scrollY;
+        heroContent.style.opacity = Math.max(0, 1 - scrolled / 400);
+        heroContent.style.transform = `translateY(${scrolled * 0.4}px)`;
+      }
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="aos-init.js"></script>
+  <script src="i18n.js"></script>
+</body>
+
+</html>
