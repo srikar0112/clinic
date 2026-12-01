@@ -1,0 +1,5 @@
+node_modules/
+bookings.db
+.vercel
+.DS_Store
+*.log
