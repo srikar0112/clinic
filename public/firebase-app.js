@@ -8,33 +8,14 @@ import {
   signOut,
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js";
-import {
-  initializeFirestore,
-  collection,
-  doc,
-  getDoc,
-  setDoc,
-  addDoc,
-  updateDoc,
-  deleteDoc,
-  query,
-  where,
-  orderBy,
-  onSnapshot,
-  serverTimestamp
-} from "https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js";
 import { firebaseConfig, isFirebaseConfigured } from "./firebase-config.js";
 
 let app = null;
 let auth = null;
-let db = null;
 
 if (isFirebaseConfigured()) {
   app = initializeApp(firebaseConfig);
   auth = getAuth(app);
-  db = initializeFirestore(app, {
-    experimentalForceLongPolling: true
-  });
   if (firebaseConfig.measurementId) {
     isAnalyticsSupported()
       .then((ok) => { if (ok) getAnalytics(app); })
@@ -42,7 +23,74 @@ if (isFirebaseConfigured()) {
   }
 }
 
+const FIRESTORE_BASE = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents`;
+const activePollers = new Set();
+
 export { isFirebaseConfigured };
+
+function notifyPollers() {
+  activePollers.forEach((fn) => {
+    try { fn(); } catch {}
+  });
+}
+
+async function getIdTokenOrThrow() {
+  if (!auth?.currentUser) {
+    throw new Error("You must be signed in.");
+  }
+  return await auth.currentUser.getIdToken();
+}
+
+async function firestoreRest(path, { method = "GET", body = null } = {}) {
+  const token = await getIdTokenOrThrow();
+  const url = `${FIRESTORE_BASE}${path}`;
+  let res;
+  try {
+    res = await fetch(url, {
+      method,
+      headers: {
+        Authorization: `Bearer ${token}`,
+        ...(body ? { "Content-Type": "application/json" } : {})
+      },
+      ...(body ? { body: JSON.stringify(body) } : {})
+    });
+  } catch (netErr) {
+    throw new Error(
+      `Cannot reach firestore.googleapis.com (${netErr?.message || "network error"}). Check internet or disable ad-blocker/VPN.`
+    );
+  }
+
+  if (res.status === 204) return null;
+
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const serverMsg = json?.error?.message || `HTTP ${res.status}`;
+    const err = new Error(serverMsg);
+    err.status = res.status;
+    err.code = json?.error?.status || "";
+    throw err;
+  }
+  return json;
+}
+
+function decodeAppointment(docObj) {
+  const f = docObj.fields || {};
+  const id = (docObj.name || "").split("/").pop();
+  const ts = f.createdAt?.timestampValue || docObj.createTime || "";
+  const seconds = ts ? Math.floor(new Date(ts).getTime() / 1000) : 0;
+  return {
+    id,
+    name: f.name?.stringValue || "",
+    phone: f.phone?.stringValue || "",
+    service: f.service?.stringValue || "",
+    preferredDate: f.preferredDate?.stringValue || "",
+    consultationType: f.consultationType?.stringValue || "offline",
+    message: f.message?.stringValue || "",
+    status: f.status?.stringValue || "pending",
+    guestUid: f.guestUid?.stringValue || "",
+    createdAt: { seconds }
+  };
+}
 
 export function onAuthChanged(callback) {
   if (!auth) {
@@ -64,42 +112,63 @@ export async function ensureGuestLogin() {
 }
 
 export async function getStaffProfile(uid) {
-  if (!db || !uid) return null;
+  if (!auth || !uid) return null;
   try {
-    const snap = await getDoc(doc(db, "users", uid));
-    if (!snap.exists()) return null;
-    const data = snap.data();
+    const json = await firestoreRest(`/users/${encodeURIComponent(uid)}`);
+    const f = json.fields || {};
     return {
       uid,
-      name: data.name || "",
-      email: data.email || "",
-      role: data.role || "doctor"
+      name: f.name?.stringValue || "",
+      email: f.email?.stringValue || "",
+      role: f.role?.stringValue || "doctor"
     };
   } catch (err) {
-    if (err?.code === "unavailable" || /offline/i.test(err?.message || "")) {
-      throw new Error(
-        "Cannot reach Cloud Firestore (client offline). Confirm Firestore Database is created in Firebase Console (sandhyas-clinc) and disable any ad-blocker/VPN blocking firestore.googleapis.com."
-      );
+    if (err.status === 404 && !/database .* does not exist/i.test(err.message)) {
+      return null;
     }
     throw err;
   }
 }
 
+function friendlyAuthError(err, fallback) {
+  const code = err?.code || "";
+  if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
+    return "Invalid email or password.";
+  }
+  if (code === "auth/invalid-email") {
+    return "Please enter a valid email address.";
+  }
+  if (code === "auth/too-many-requests") {
+    return "Too many login attempts. Please wait a minute and try again.";
+  }
+  if (code === "auth/network-request-failed") {
+    return "Network error during sign-in. Please check your internet connection.";
+  }
+  return err?.message || fallback;
+}
+
 export async function loginStaff(email, password) {
-  if (!auth || !db) {
+  if (!auth) {
     throw new Error("Firebase is not configured yet.");
   }
-  const cred = await signInWithEmailAndPassword(auth, email.trim(), password);
+  let cred;
+  try {
+    cred = await signInWithEmailAndPassword(auth, email.trim(), password);
+  } catch (err) {
+    throw new Error(friendlyAuthError(err, "Sign in failed."));
+  }
   const profile = await getStaffProfile(cred.user.uid);
   if (!profile) {
     await signOut(auth);
-    throw new Error("This account does not have Admin or Doctor access.");
+    throw new Error(
+      "This email has no Admin/Doctor profile yet. Open the 'Admin / Doctor Register' tab with your Clinic Invite Code to activate it."
+    );
   }
   return { user: cred.user, profile };
 }
 
 export async function registerStaff({ name, email, password, role, inviteCode }) {
-  if (!auth || !db) {
+  if (!auth) {
     throw new Error("Firebase is not configured yet.");
   }
   if (!["admin", "doctor"].includes(role)) {
@@ -116,12 +185,11 @@ export async function registerStaff({ name, email, password, role, inviteCode })
     if (authErr?.code !== "auth/email-already-in-use") {
       throw authErr;
     }
-    // Recover if an earlier attempt created the Auth user before Firestore profile/rules existed
     isNewAuthUser = false;
     try {
       cred = await signInWithEmailAndPassword(auth, cleanEmail, password);
     } catch {
-      throw new Error("This email is already registered. Please sign in on the Login tab.");
+      throw new Error("This email is already registered with a different password. Please sign in on the Login tab.");
     }
     const existingProfile = await getStaffProfile(cred.user.uid);
     if (existingProfile) {
@@ -131,12 +199,17 @@ export async function registerStaff({ name, email, password, role, inviteCode })
   }
 
   try {
-    await setDoc(doc(db, "users", cred.user.uid), {
-      name: name.trim(),
-      email: cleanEmail.toLowerCase(),
-      role,
-      inviteCode: inviteCode.trim(),
-      createdAt: serverTimestamp()
+    await firestoreRest(`/users/${encodeURIComponent(cred.user.uid)}?currentDocument.exists=false`, {
+      method: "PATCH",
+      body: {
+        fields: {
+          name: { stringValue: name.trim() },
+          email: { stringValue: cleanEmail.toLowerCase() },
+          role: { stringValue: role },
+          inviteCode: { stringValue: inviteCode.trim() },
+          createdAt: { timestampValue: new Date().toISOString() }
+        }
+      }
     });
   } catch (err) {
     if (isNewAuthUser) {
@@ -148,11 +221,12 @@ export async function registerStaff({ name, email, password, role, inviteCode })
     } else {
       await signOut(auth);
     }
-    if (err?.code === "permission-denied") {
-      throw new Error("Invalid clinic invite code. Please check with the clinic administrator.");
+    if (err.status === 403 || err.code === "PERMISSION_DENIED") {
+      throw new Error("Invalid clinic invite code (or config/clinic inviteCode is missing in Firestore).");
     }
     throw err;
   }
+
   return {
     user: cred.user,
     profile: { uid: cred.user.uid, name: name.trim(), email: cleanEmail.toLowerCase(), role }
@@ -165,65 +239,122 @@ export async function logoutUser() {
 }
 
 export async function submitAppointment({ name, phone, service, preferredDate, consultationType, message }) {
-  if (!auth || !db) {
+  if (!auth) {
     throw new Error("Firebase is not configured yet.");
   }
   const user = await ensureGuestLogin();
-  const payload = {
-    name: name.trim(),
-    phone: phone.trim(),
-    service,
-    preferredDate,
-    consultationType: consultationType === "online" ? "online" : "offline",
-    message: (message || "").trim(),
-    status: "pending",
-    guestUid: user.uid,
-    createdAt: serverTimestamp()
-  };
-  const docRef = await addDoc(collection(db, "appointments"), payload);
-  return docRef.id;
+  const mode = consultationType === "online" ? "online" : "offline";
+  const res = await firestoreRest("/appointments", {
+    method: "POST",
+    body: {
+      fields: {
+        name: { stringValue: name.trim() },
+        phone: { stringValue: phone.trim() },
+        service: { stringValue: String(service) },
+        preferredDate: { stringValue: String(preferredDate) },
+        consultationType: { stringValue: mode },
+        message: { stringValue: (message || "").trim() },
+        status: { stringValue: "pending" },
+        guestUid: { stringValue: user.uid },
+        createdAt: { timestampValue: new Date().toISOString() }
+      }
+    }
+  });
+  notifyPollers();
+  return (res?.name || "").split("/").pop();
 }
 
 export function subscribeGuestAppointments(uid, callback, onError) {
-  if (!db || !uid) return () => {};
-  const q = query(
-    collection(db, "appointments"),
-    where("guestUid", "==", uid)
-  );
-  return onSnapshot(
-    q,
-    (snapshot) => {
-      const items = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
-      items.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+  if (!auth || !uid) return () => {};
+  let stopped = false;
+
+  const refresh = async () => {
+    if (stopped || !auth?.currentUser) return;
+    try {
+      const rows = await firestoreRest(":runQuery", {
+        method: "POST",
+        body: {
+          structuredQuery: {
+            from: [{ collectionId: "appointments" }],
+            where: {
+              fieldFilter: {
+                field: { fieldPath: "guestUid" },
+                op: "EQUAL",
+                value: { stringValue: uid }
+              }
+            }
+          }
+        }
+      });
+      if (stopped) return;
+      const items = (Array.isArray(rows) ? rows : [])
+        .filter((r) => r.document)
+        .map((r) => decodeAppointment(r.document))
+        .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
       callback(items);
-    },
-    (err) => {
-      if (onError) onError(err);
+    } catch (err) {
+      if (onError && !stopped) onError(err);
     }
-  );
+  };
+
+  activePollers.add(refresh);
+  refresh();
+  const timer = setInterval(refresh, 15000);
+
+  return () => {
+    stopped = true;
+    activePollers.delete(refresh);
+    clearInterval(timer);
+  };
 }
 
 export function subscribeAllAppointments(callback, onError) {
-  if (!db) return () => {};
-  const q = query(collection(db, "appointments"), orderBy("createdAt", "desc"));
-  return onSnapshot(
-    q,
-    (snapshot) => {
-      const items = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+  if (!auth) return () => {};
+  let stopped = false;
+
+  const refresh = async () => {
+    if (stopped || !auth?.currentUser) return;
+    try {
+      const json = await firestoreRest("/appointments?pageSize=200");
+      if (stopped) return;
+      const docs = json?.documents || [];
+      const items = docs
+        .map(decodeAppointment)
+        .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
       callback(items);
-    },
-    (err) => {
-      if (onError) onError(err);
+    } catch (err) {
+      if (onError && !stopped) onError(err);
     }
-  );
+  };
+
+  activePollers.add(refresh);
+  refresh();
+  const timer = setInterval(refresh, 15000);
+
+  return () => {
+    stopped = true;
+    activePollers.delete(refresh);
+    clearInterval(timer);
+  };
 }
 
 export async function updateAppointmentStatus(id, status) {
-  if (!db) return;
-  await updateDoc(doc(db, "appointments", id), { status });
+  if (!auth) return;
+  await firestoreRest(`/appointments/${encodeURIComponent(id)}?updateMask.fieldPaths=status`, {
+    method: "PATCH",
+    body: {
+      fields: {
+        status: { stringValue: status }
+      }
+    }
+  });
+  notifyPollers();
 }
 
 export async function deleteAppointment(id) {
-  if (!db) return;
-  await deleteDoc(doc(db, "appointments", id));
+  if (!auth) return;
+  await firestoreRest(`/appointments/${encodeURIComponent(id)}`, {
+    method: "DELETE"
+  });
+  notifyPollers();
 }

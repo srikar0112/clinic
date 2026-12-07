@@ -269,6 +269,7 @@
         </div>
 
         <!-- Appointments Container -->
+        <div id="appointments-error" class="mt-6 hidden rounded-2xl border border-rose-200 bg-rose-50 p-4 text-xs font-semibold text-rose-700"></div>
         <div id="appointments-empty" class="mt-8 hidden rounded-2xl border border-dashed border-slate-200 p-10 text-center">
           <iconify-icon icon="lucide:calendar-off" class="mx-auto text-4xl text-slate-300"></iconify-icon>
           <p class="mt-2 text-sm font-bold text-slate-600">No appointments match the selected filter.</p>
@@ -361,6 +362,7 @@
     const statPending = document.getElementById("stat-pending");
 
     const appointmentsList = document.getElementById("appointments-list");
+    const appointmentsError = document.getElementById("appointments-error");
     const appointmentsEmpty = document.getElementById("appointments-empty");
     const filterSearch = document.getElementById("filter-search");
     const filterStatus = document.getElementById("filter-status");
@@ -604,16 +606,20 @@
 
     deskBookingForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      await submitAppointment({
-        name: document.getElementById("d-name").value,
-        phone: document.getElementById("d-phone").value,
-        consultationType: document.getElementById("d-mode").value,
-        preferredDate: document.getElementById("d-date").value,
-        service: document.getElementById("d-service").value,
-        message: document.getElementById("d-msg").value
-      });
-      deskBookingForm.reset();
-      closeAddModal();
+      try {
+        await submitAppointment({
+          name: document.getElementById("d-name").value,
+          phone: document.getElementById("d-phone").value,
+          consultationType: document.getElementById("d-mode").value,
+          preferredDate: document.getElementById("d-date").value,
+          service: document.getElementById("d-service").value,
+          message: document.getElementById("d-msg").value
+        });
+        deskBookingForm.reset();
+        closeAddModal();
+      } catch (err) {
+        alert(err.message || "Failed to save appointment.");
+      }
     });
 
     function openStaffDashboard(profile) {
@@ -622,6 +628,7 @@
         unsubscribeAppointments = null;
       }
 
+      appointmentsError.classList.add("hidden");
       staffRoleBadge.textContent = profile.role === "admin" ? "Admin" : "Doctor";
       staffEmail.textContent = profile.email;
       staffName.textContent = profile.name || profile.email;
@@ -633,12 +640,15 @@
 
       unsubscribeAppointments = subscribeAllAppointments(
         (items) => {
+          appointmentsError.classList.add("hidden");
           allAppointments = items;
           renderStats();
           renderAppointments();
         },
         (err) => {
           console.error("Failed to load appointments:", err);
+          appointmentsError.textContent = err?.message || "Failed to load appointments from Firestore.";
+          appointmentsError.classList.remove("hidden");
         }
       );
     }
