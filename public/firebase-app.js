@@ -33,7 +33,7 @@ if (isFirebaseConfigured()) {
   app = initializeApp(firebaseConfig);
   auth = getAuth(app);
   db = initializeFirestore(app, {
-    experimentalAutoDetectLongPolling: true
+    experimentalForceLongPolling: true
   });
   if (firebaseConfig.measurementId) {
     isAnalyticsSupported()
@@ -65,15 +65,24 @@ export async function ensureGuestLogin() {
 
 export async function getStaffProfile(uid) {
   if (!db || !uid) return null;
-  const snap = await getDoc(doc(db, "users", uid));
-  if (!snap.exists()) return null;
-  const data = snap.data();
-  return {
-    uid,
-    name: data.name || "",
-    email: data.email || "",
-    role: data.role || "doctor"
-  };
+  try {
+    const snap = await getDoc(doc(db, "users", uid));
+    if (!snap.exists()) return null;
+    const data = snap.data();
+    return {
+      uid,
+      name: data.name || "",
+      email: data.email || "",
+      role: data.role || "doctor"
+    };
+  } catch (err) {
+    if (err?.code === "unavailable" || /offline/i.test(err?.message || "")) {
+      throw new Error(
+        "Cannot reach Cloud Firestore (client offline). Confirm Firestore Database is created in Firebase Console (sandhyas-clinc) and disable any ad-blocker/VPN blocking firestore.googleapis.com."
+      );
+    }
+    throw err;
+  }
 }
 
 export async function loginStaff(email, password) {
