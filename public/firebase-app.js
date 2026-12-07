@@ -8,7 +8,7 @@ import {
   signOut,
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js";
-import { firebaseConfig, isFirebaseConfigured } from "./firebase-config.js";
+import { firebaseConfig, firestoreDatabaseId, isFirebaseConfigured } from "./firebase-config.js";
 
 let app = null;
 let auth = null;
@@ -23,7 +23,7 @@ if (isFirebaseConfigured()) {
   }
 }
 
-const FIRESTORE_BASE = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents`;
+let resolvedDatabaseId = firestoreDatabaseId || "(default)";
 const activePollers = new Set();
 
 export { isFirebaseConfigured };
@@ -41,9 +41,8 @@ async function getIdTokenOrThrow() {
   return await auth.currentUser.getIdToken();
 }
 
-async function firestoreRest(path, { method = "GET", body = null } = {}) {
-  const token = await getIdTokenOrThrow();
-  const url = `${FIRESTORE_BASE}${path}`;
+async function firestoreRestOnce(dbId, path, token, { method = "GET", body = null } = {}) {
+  const url = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/${encodeURIComponent(dbId)}/documents${path}`;
   let res;
   try {
     res = await fetch(url, {
@@ -71,6 +70,26 @@ async function firestoreRest(path, { method = "GET", body = null } = {}) {
     throw err;
   }
   return json;
+}
+
+async function firestoreRest(path, options = {}) {
+  const token = await getIdTokenOrThrow();
+  const candidates = [...new Set([resolvedDatabaseId, "(default)", "default", "clinic"])];
+  let lastErr;
+  for (const dbId of candidates) {
+    try {
+      const result = await firestoreRestOnce(dbId, path, token, options);
+      resolvedDatabaseId = dbId;
+      return result;
+    } catch (err) {
+      lastErr = err;
+      if (err.status === 404 && /database .* does not exist/i.test(err.message)) {
+        continue;
+      }
+      throw err;
+    }
+  }
+  throw lastErr;
 }
 
 function decodeAppointment(docObj) {
@@ -199,8 +218,8 @@ export async function registerStaff({ name, email, password, role, inviteCode })
   }
 
   try {
-    await firestoreRest(`/users/${encodeURIComponent(cred.user.uid)}?currentDocument.exists=false`, {
-      method: "PATCH",
+    await firestoreRest(`/users?documentId=${encodeURIComponent(cred.user.uid)}`, {
+      method: "POST",
       body: {
         fields: {
           name: { stringValue: name.trim() },

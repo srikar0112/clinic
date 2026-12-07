@@ -12,9 +12,20 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['admin', 'doctor'];
     }
 
+    function hasValidInviteCode() {
+      return (
+        exists(/databases/$(database)/documents/Config/Clinic)
+        && request.resource.data.inviteCode == get(/databases/$(database)/documents/Config/Clinic).data['Invite code'].trim()
+      ) || (
+        exists(/databases/$(database)/documents/config/clinic)
+        && request.resource.data.inviteCode == get(/databases/$(database)/documents/config/clinic).data.inviteCode.trim()
+      );
+    }
+
     // Secret clinic invite code document - never readable or writable from clients.
-    // Create manually in Firestore Data:
-    // Collection: config | Document ID: clinic | Field: inviteCode (string)
+    match /Config/Clinic {
+      allow read, write: if false;
+    }
     match /config/clinic {
       allow read, write: if false;
     }
@@ -25,8 +36,7 @@ service cloud.firestore {
       allow create: if isSignedIn()
         && request.auth.uid == uid
         && request.resource.data.role in ['admin', 'doctor']
-        && exists(/databases/$(database)/documents/config/clinic)
-        && request.resource.data.inviteCode == get(/databases/$(database)/documents/config/clinic).data.inviteCode;
+        && hasValidInviteCode();
       allow update, delete: if false;
     }
 
