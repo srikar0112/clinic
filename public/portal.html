@@ -375,6 +375,7 @@
     let allAppointments = [];
     let currentModeFilter = "all";
     let unsubscribeAppointments = null;
+    let isAuthActionInFlight = false;
 
     if (!isFirebaseConfigured()) {
       setupWarning.classList.remove("hidden");
@@ -424,12 +425,26 @@
     loginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       clearAuthAlert();
+      const btn = document.getElementById("btn-login-submit");
+      const originalHtml = btn.innerHTML;
       const email = document.getElementById("login-email").value;
       const password = document.getElementById("login-password").value;
+
+      isAuthActionInFlight = true;
+      btn.disabled = true;
+      btn.classList.add("opacity-70", "cursor-not-allowed");
+      btn.innerHTML = `<iconify-icon icon="lucide:loader-2" class="text-base animate-spin"></iconify-icon><span>Signing In...</span>`;
+
       try {
-        await loginStaff(email, password);
+        const result = await loginStaff(email, password);
+        openStaffDashboard(result.profile);
       } catch (err) {
         showAuthAlert(err.message || "Sign in failed.");
+      } finally {
+        isAuthActionInFlight = false;
+        btn.disabled = false;
+        btn.classList.remove("opacity-70", "cursor-not-allowed");
+        btn.innerHTML = originalHtml;
       }
     });
 
@@ -437,16 +452,30 @@
     registerForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       clearAuthAlert();
+      const btn = document.getElementById("btn-reg-submit");
+      const originalHtml = btn.innerHTML;
       const name = document.getElementById("reg-name").value;
       const role = document.getElementById("reg-role").value;
       const inviteCode = document.getElementById("reg-invite").value;
       const email = document.getElementById("reg-email").value;
       const password = document.getElementById("reg-password").value;
+
+      isAuthActionInFlight = true;
+      btn.disabled = true;
+      btn.classList.add("opacity-70", "cursor-not-allowed");
+      btn.innerHTML = `<iconify-icon icon="lucide:loader-2" class="text-base animate-spin"></iconify-icon><span>Registering...</span>`;
+
       try {
-        await registerStaff({ name, email, password, role, inviteCode });
+        const result = await registerStaff({ name, email, password, role, inviteCode });
         registerForm.reset();
+        openStaffDashboard(result.profile);
       } catch (err) {
         showAuthAlert(err.message || "Registration failed.");
+      } finally {
+        isAuthActionInFlight = false;
+        btn.disabled = false;
+        btn.classList.remove("opacity-70", "cursor-not-allowed");
+        btn.innerHTML = originalHtml;
       }
     });
 
@@ -587,27 +616,10 @@
       closeAddModal();
     });
 
-    // Auth State Observer
-    onAuthChanged(async (user) => {
+    function openStaffDashboard(profile) {
       if (unsubscribeAppointments) {
         unsubscribeAppointments();
         unsubscribeAppointments = null;
-      }
-
-      if (!user || user.isAnonymous) {
-        authSection.classList.remove("hidden");
-        dashboardSection.classList.add("hidden");
-        btnLogout.classList.add("hidden");
-        btnLogout.classList.remove("inline-flex");
-        return;
-      }
-
-      const profile = await getStaffProfile(user.uid);
-      if (!profile) {
-        authSection.classList.remove("hidden");
-        dashboardSection.classList.add("hidden");
-        btnLogout.classList.add("hidden");
-        return;
       }
 
       staffRoleBadge.textContent = profile.role === "admin" ? "Admin" : "Doctor";
@@ -629,6 +641,38 @@
           console.error("Failed to load appointments:", err);
         }
       );
+    }
+
+    // Auth State Observer
+    onAuthChanged(async (user) => {
+      if (isAuthActionInFlight) return;
+
+      if (unsubscribeAppointments) {
+        unsubscribeAppointments();
+        unsubscribeAppointments = null;
+      }
+
+      if (!user || user.isAnonymous) {
+        authSection.classList.remove("hidden");
+        dashboardSection.classList.add("hidden");
+        btnLogout.classList.add("hidden");
+        btnLogout.classList.remove("inline-flex");
+        return;
+      }
+
+      try {
+        const profile = await getStaffProfile(user.uid);
+        if (!profile) {
+          authSection.classList.remove("hidden");
+          dashboardSection.classList.add("hidden");
+          btnLogout.classList.add("hidden");
+          return;
+        }
+        openStaffDashboard(profile);
+      } catch (err) {
+        console.error("Failed to fetch staff profile:", err);
+        showAuthAlert(err.message || "Unable to connect to Firestore. Please check your network and Firestore rules.");
+      }
     });
   </script>
 </body>

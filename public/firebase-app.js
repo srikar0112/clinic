@@ -9,7 +9,7 @@ import {
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js";
 import {
-  getFirestore,
+  initializeFirestore,
   collection,
   doc,
   getDoc,
@@ -32,7 +32,9 @@ let db = null;
 if (isFirebaseConfigured()) {
   app = initializeApp(firebaseConfig);
   auth = getAuth(app);
-  db = getFirestore(app);
+  db = initializeFirestore(app, {
+    experimentalAutoDetectLongPolling: true
+  });
   if (firebaseConfig.measurementId) {
     isAnalyticsSupported()
       .then((ok) => { if (ok) getAnalytics(app); })
@@ -94,20 +96,47 @@ export async function registerStaff({ name, email, password, role, inviteCode })
   if (!["admin", "doctor"].includes(role)) {
     throw new Error("Invalid role selected.");
   }
-  const cred = await createUserWithEmailAndPassword(auth, email.trim(), password);
+
+  const cleanEmail = email.trim();
+  let cred;
+  let isNewAuthUser = true;
+
+  try {
+    cred = await createUserWithEmailAndPassword(auth, cleanEmail, password);
+  } catch (authErr) {
+    if (authErr?.code !== "auth/email-already-in-use") {
+      throw authErr;
+    }
+    // Recover if an earlier attempt created the Auth user before Firestore profile/rules existed
+    isNewAuthUser = false;
+    try {
+      cred = await signInWithEmailAndPassword(auth, cleanEmail, password);
+    } catch {
+      throw new Error("This email is already registered. Please sign in on the Login tab.");
+    }
+    const existingProfile = await getStaffProfile(cred.user.uid);
+    if (existingProfile) {
+      await signOut(auth);
+      throw new Error("This account is already registered. Please sign in on the Login tab.");
+    }
+  }
+
   try {
     await setDoc(doc(db, "users", cred.user.uid), {
       name: name.trim(),
-      email: email.trim().toLowerCase(),
+      email: cleanEmail.toLowerCase(),
       role,
       inviteCode: inviteCode.trim(),
       createdAt: serverTimestamp()
     });
   } catch (err) {
-    // Clean up auth user if Firestore Rules rejected the invite code
-    try {
-      await cred.user.delete();
-    } catch {
+    if (isNewAuthUser) {
+      try {
+        await cred.user.delete();
+      } catch {
+        await signOut(auth);
+      }
+    } else {
       await signOut(auth);
     }
     if (err?.code === "permission-denied") {
@@ -117,7 +146,7 @@ export async function registerStaff({ name, email, password, role, inviteCode })
   }
   return {
     user: cred.user,
-    profile: { uid: cred.user.uid, name: name.trim(), email: email.trim().toLowerCase(), role }
+    profile: { uid: cred.user.uid, name: name.trim(), email: cleanEmail.toLowerCase(), role }
   };
 }
 
